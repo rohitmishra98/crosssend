@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rohitmishra98.github.io/crossend/sitemap.xml
