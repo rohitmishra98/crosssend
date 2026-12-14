@@ -38,13 +38,13 @@ Made with ❤️🚀 in India
 A Product by Fynlo Labs - Rohit Mishra
 ```
 
-Download links: `downloads/CrossSend.dmg` and `downloads/CrossSend-Windows.zip` (or `downloadUrls` in root `analytics-config.js`). iOS and Android stay “soon”. Firebase config in root `analytics-config.js` and `public/analytics-config.js`. GTM optional. In-app **Feedback** and newsletter popup via `public/engagement.js`.
+Download links: GitHub Releases on the public `rohitmishra98/crosssend` repo (`releases/latest/download/CrossSend.dmg` and `.../CrossSend-Windows.zip`, set in `downloadUrls` in root `analytics-config.js` and `public/analytics-config.js`). `ferry/downloads/` is gitignored — never commit the binaries. iOS and Android stay “soon”. Firebase config in root `analytics-config.js` and `public/analytics-config.js`. GTM optional. In-app **Feedback** and newsletter popup via `public/engagement.js`.
 
 ## Hosting (Netlify)
 
 Personal project. Host **only the marketing site** on Netlify. The LAN transfer server (`server.mjs`, `public/`) is not a website — do not deploy it as a Netlify Function.
 
-Live marketing files: root `index.html`, `style.css`, `landing.js`, `analytics.js`, `analytics-config.js`, `robots.txt`, `sitemap.xml`, `downloads/`. GitHub Pages (`https://rohitmishra98.github.io/crossend/`, folder `/`) is the older path; prefer Netlify when (re)hosting.
+Live marketing files: root `index.html`, `style.css`, `landing.js`, `analytics.js`, `analytics-config.js`, `robots.txt`, `sitemap.xml`. Installers live in GitHub Releases, not the repo. GitHub Pages (`https://rohitmishra98.github.io/crossend/`, folder `/`) is the older path; prefer Netlify when (re)hosting.
 
 1. Push the repo (intended GitHub: `rohitmishra98/crossend`) or drag the landing files into [app.netlify.com](https://app.netlify.com) → **Add new site → Deploy manually**.
 2. If connecting Git, add `netlify.toml` at the repo root so Netlify does not treat `package.json` as a Node app:
@@ -59,7 +59,7 @@ Live marketing files: root `index.html`, `style.css`, `landing.js`, `analytics.j
 ```
 
 3. Site settings: **no** Next.js plugin, **no** serverless functions, Node unused except optional `npm` if they add a static build later.
-4. Installer URLs after publish: `https://<site>.netlify.app/downloads/CrossSend.dmg` and `.../CrossSend-Windows.zip`. Update `downloadUrls` in `analytics-config.js` if they are not relative.
+4. Installer URLs are GitHub Releases on the public repo: `https://github.com/rohitmishra98/crosssend/releases/latest/download/CrossSend.dmg` and `.../CrossSend-Windows.zip`. They are already set in `analytics-config.js` and `index.html`; update them only if the repo or asset names change.
 5. Custom domain: Netlify → Domain management. Then update `robots.txt`, `sitemap.xml`, and any canonical URLs.
 
 Do not upload `node_modules/`, `dist/`, `.tmp-test/`, or the deprecated `site/` folder.
