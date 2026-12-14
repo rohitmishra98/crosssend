@@ -1,0 +1,9 @@
+[build]
+  command = "echo 'static landing'"
+  publish = "."
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Installer binaries live in GitHub Releases, not this repo.
+# Update downloadUrls in analytics-config.js and public/analytics-config.js.
