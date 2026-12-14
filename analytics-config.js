@@ -11,8 +11,8 @@ export const firebaseConfig = {
 export const gtmContainerId = '';
 
 export const downloadUrls = {
-  mac: 'downloads/CrossSend.dmg',
+  mac: 'https://github.com/rohitmishra98/crosssend/releases/latest/download/CrossSend.dmg',
   macFileName: 'CrossSend.dmg',
-  windows: 'downloads/CrossSend-Windows.zip',
+  windows: 'https://github.com/rohitmishra98/crosssend/releases/latest/download/CrossSend-Windows.zip',
   windowsFileName: 'CrossSend-Windows.zip',
 };
