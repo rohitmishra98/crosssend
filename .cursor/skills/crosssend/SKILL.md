@@ -11,7 +11,7 @@ description: >-
 
 # CrossSend
 
-> **Live status:** repo visibility, host, deploy URL, blockers, and next action live in [STATUS.md](../../../../STATUS.md) at the workspace root. This skill holds product rules; that file holds state.
+> **Live status:** repo visibility, host, deploy URL, blockers, and next action live in [STATUS.md](../../../../STATUS.md) at the workspace root. This skill holds product rules; that file holds state. Landing is live on Netlify at `https://crosssend.netlify.app`.
 
 CrossSend is the product name. The repo folder is still `ferry`. Internal protocol names stay `ferry` (`X-Ferry-Guest`, `FERRY_*`, `~/.ferry`, localStorage `ferry-client` and `ferry-history`, mDNS type `ferry`). Do not rename those unless the user asks for a protocol break.
 
@@ -44,12 +44,30 @@ Download links: GitHub Releases on the public `rohitmishra98/crosssend` repo (`r
 
 ## Hosting (Netlify)
 
-Personal project. Host **only the marketing site** on Netlify. The LAN transfer server (`server.mjs`, `public/`) is not a website — do not deploy it as a Netlify Function.
+Personal project. Host **only the marketing site** on Netlify. The LAN transfer server (`server.mjs`,
+`public/`) is not a website — do not deploy it as a Netlify Function.
 
-Live marketing files: root `index.html`, `style.css`, `landing.js`, `analytics.js`, `analytics-config.js`, `robots.txt`, `sitemap.xml`. Installers live in GitHub Releases, not the repo. GitHub Pages (`https://rohitmishra98.github.io/crossend/`, folder `/`) is the older path; prefer Netlify when (re)hosting.
+**Live:** `https://crosssend.netlify.app` — Netlify site slug `crosssend` (team of
+rohitmishra9869@gmail.com). SSL is Netlify-managed; custom domain not configured yet. If a real
+domain is added, update the canonical link in `index.html`, `robots.txt`, and `sitemap.xml`.
 
-1. Push the repo (intended GitHub: `rohitmishra98/crossend`) or drag the landing files into [app.netlify.com](https://app.netlify.com) → **Add new site → Deploy manually**.
-2. If connecting Git, add `netlify.toml` at the repo root so Netlify does not treat `package.json` as a Node app:
+Live marketing files: root `index.html`, `style.css`, `landing.js`, `analytics.js`,
+`analytics-config.js`, `robots.txt`, `sitemap.xml`. Installers live in GitHub Releases, not the repo.
+GitHub Pages (`https://rohitmishra98.github.io/crosssend/`, folder `/`) still exists as a fallback;
+Netlify is primary.
+
+### Deploying
+
+```sh
+scripts/deploy-landing.sh          # stages landing files, then netlify deploy --prod
+```
+
+The script copies only the seven landing files into `.netlify-stage/` (gitignored) and deploys that
+directory, so `node_modules/`, `dist/`, `downloads/` (installer binaries), and `.cursor/` are never
+uploaded. Do **not** run `netlify deploy --dir=.` from the repo root.
+
+`netlify.toml` at the root keeps a Git-connected build static, in case the repo is ever linked in the
+Netlify UI:
 
 ```toml
 [build]
@@ -60,11 +78,20 @@ Live marketing files: root `index.html`, `style.css`, `landing.js`, `analytics.j
   NODE_VERSION = "20"
 ```
 
-3. Site settings: **no** Next.js plugin, **no** serverless functions, Node unused except optional `npm` if they add a static build later.
-4. Installer URLs are GitHub Releases on the public repo: `https://github.com/rohitmishra98/crosssend/releases/latest/download/CrossSend.dmg` and `.../CrossSend-Windows.zip`. They are already set in `analytics-config.js` and `index.html`; update them only if the repo or asset names change.
-5. Custom domain: Netlify → Domain management. Then update `robots.txt`, `sitemap.xml`, and any canonical URLs.
+Site settings: **no** Next.js plugin, **no** serverless functions.
 
-Do not upload `node_modules/`, `dist/`, `.tmp-test/`, or the deprecated `site/` folder.
+The Netlify CLI on this machine lives outside the repo, at
+`~/.local/netlify-cli/node_modules/.bin/netlify` (`NETLIFY_BIN` overrides it in the script). A plain
+`npm i -g netlify-cli` fails on a broken `@napi-rs/keyring@2.1.3` tarball; that local install pins
+`@napi-rs/keyring@2.1.2` via `overrides`. Auth uses a login ticket:
+`netlify login --request "message"` → open the URL → `netlify login --check <ticket-id>`.
+
+Installer URLs are GitHub Releases on the public repo:
+`https://github.com/rohitmishra98/crosssend/releases/latest/download/CrossSend.dmg` and
+`.../CrossSend-Windows.zip`. They are set in `analytics-config.js`, `public/analytics-config.js`, and
+`index.html`; update them only if the repo or asset names change.
+
+Do not upload `node_modules/`, `dist/`, `.tmp-test/`, `downloads/`, or the deprecated `site/` folder.
 
 ## Moving to another device
 

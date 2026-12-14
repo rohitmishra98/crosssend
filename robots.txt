@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rohitmishra98.github.io/crossend/sitemap.xml
+Sitemap: https://crosssend.netlify.app/sitemap.xml

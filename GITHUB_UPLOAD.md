@@ -1,31 +1,45 @@
-# Upload CrossSend to GitHub (manual)
+# Publish CrossSend
 
-Repo: **https://github.com/rohitmishra98/crossend**  
-Live site: **https://rohitmishra98.github.io/crossend/**
+Repo: **https://github.com/rohitmishra98/crosssend**
+Live site: **https://crosssend.netlify.app/** (Netlify, primary)
+Older path: `https://rohitmishra98.github.io/crosssend/` (GitHub Pages, deprecated)
 
-## GitHub Pages setup
+## Netlify setup
 
-**Settings → Pages → Branch: `main` (or `master`) → Folder: `/ (root)`**
+The marketing site is the **root `index.html`** plus `style.css`, `landing.js`, `analytics.js`,
+`analytics-config.js`, `robots.txt`, `sitemap.xml`. `netlify.toml` sets
+`publish = "."` and a no-op build command, so Netlify never treats this as a Node app.
 
-The landing page is **`index.html` at the repo root**, not inside `site/`.
+Deploy from this folder:
 
-## Upload these files and folders
+```sh
+scripts/deploy-landing.sh
+```
 
-From `~/Desktop/personal-projects/ferry`:
+## Installer URLs
 
-| Upload | Purpose |
+Installers are GitHub Release assets on the public repo — they are **not** served by Netlify and
+must never be committed:
+
+- https://github.com/rohitmishra98/crosssend/releases/latest/download/CrossSend.dmg
+- https://github.com/rohitmishra98/crosssend/releases/latest/download/CrossSend-Windows.zip
+
+These are set in `downloadUrls` in `analytics-config.js` and `public/analytics-config.js`, and in the
+buttons in `index.html`.
+
+## GitHub Pages (optional fallback)
+
+**Settings → Pages → Branch: `main` → Folder: `/ (root)`** serves the same root files from
+`https://rohitmishra98.github.io/crosssend/`. Keep it only as a fallback; update `robots.txt`,
+`sitemap.xml`, and the canonical link in `index.html` if you ever make it primary again.
+
+## What lives where
+
+| Path | Purpose |
 |--------|---------|
 | `index.html` | Landing page |
 | `style.css`, `landing.js`, `analytics.js`, `analytics-config.js` | Site + Firebase |
-| `robots.txt`, `sitemap.xml`, `.nojekyll` | SEO / Pages |
-| **`downloads/`** with `.dmg` and `.zip` | Installers |
-| `public/`, `server.mjs`, `package.json`, `scripts/`, `README.md`, … | App source |
-
-**Skip:** `node_modules/`, `dist/`, `.tmp-test/`, old **`site/`** folder (deprecated), `.cursor/`
-
-## Download URLs after publish
-
-- https://rohitmishra98.github.io/crossend/downloads/CrossSend.dmg  
-- https://rohitmishra98.github.io/crossend/downloads/CrossSend-Windows.zip  
-
-The CrossSend **desktop app** UI stays in `public/` when you run the server locally; GitHub Pages only serves the root marketing files.
+| `robots.txt`, `sitemap.xml` | SEO |
+| `public/`, `server.mjs`, `package.json`, `scripts/` | LAN transfer app source |
+| `downloads/`, `dist/` | Local installer output, gitignored — never upload to Netlify |
+| `site/` | Deprecated older copy, gitignored |

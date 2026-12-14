@@ -2,14 +2,18 @@
 
 Send a file from an iPhone to a Windows PC on the same Wi-Fi. A Mac, a second iPhone, or an Android phone can join that same session and send to any other device in it. The receiver accepts. CrossSend does not upload the file and does not cap the size.
 
-## Landing page and GitHub Pages
+## Landing page and hosting
 
-The marketing site is at the **repo root** (`index.html`, `downloads/`). After `scripts/make-installers.sh`, installers land in `downloads/` (or point `downloadUrls` in `analytics-config.js` at [GitHub Release](https://docs.github.com/en/repositories/releasing-projects-on-github) assets).
+The marketing site is at the **repo root** (`index.html`). It is live on Netlify at
+**https://crosssend.netlify.app/** (`netlify.toml` publishes the root as static files; no Node build).
+Deploy with `scripts/deploy-landing.sh`, which stages only the landing files so `node_modules/`,
+`dist/`, and `downloads/` are never uploaded.
 
-1. Create a GitHub repo and push this project.
-2. **Settings → Pages → Build from branch → Folder: `/ (root)`.**
-3. Pages URL: `https://rohitmishra98.github.io/crossend/` (repo name must match **`crossend`** on GitHub, or update canonical/robots/sitemap).
-4. Upload `CrossSend.dmg` and `CrossSend-Windows.zip` in **`downloads/`** (large files: Releases + URLs in config is often easier than bloating git).
+Installers are **GitHub Releases** on the public `rohitmishra98/crosssend` repo. After
+`scripts/make-installers.sh`, upload `dist/CrossSend.dmg` and `dist/CrossSend-Windows.zip` to a new
+release; `downloadUrls` in `analytics-config.js` already points at `releases/latest/download/`.
+
+GitHub Pages (`https://rohitmishra98.github.io/crosssend/`, folder `/`) still works as a fallback.
 
 Download buttons use real file links with the `download` attribute. The top-right **Download** button picks Mac or Windows from the visitor’s device when it can.
 
