@@ -11,6 +11,8 @@ description: >-
 
 # CrossSend
 
+> **Live status:** repo visibility, host, deploy URL, blockers, and next action live in [STATUS.md](../../../../STATUS.md) at the workspace root. This skill holds product rules; that file holds state.
+
 CrossSend is the product name. The repo folder is still `ferry`. Internal protocol names stay `ferry` (`X-Ferry-Guest`, `FERRY_*`, `~/.ferry`, localStorage `ferry-client` and `ferry-history`, mDNS type `ferry`). Do not rename those unless the user asks for a protocol break.
 
 ## Product rules
