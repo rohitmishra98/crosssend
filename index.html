@@ -35,7 +35,10 @@
 <body>
   <header class="nav">
     <a class="brand" href="#top">CrossSend</a>
-    <a id="nav-download" href="#download">Download</a>
+    <div class="nav-links">
+      <a class="nav-guide" href="#guide">How to use</a>
+      <a id="nav-download" href="#download">Download</a>
+    </div>
   </header>
 
   <main id="top">
@@ -49,6 +52,7 @@
         <span class="btn soon">Android soon</span>
       </div>
       <p class="fine">Apple silicon. Windows is a zip. Phones join from the browser until the apps ship.</p>
+      <p class="guide-link-wrap"><a class="guide-link" href="#guide">First time? Follow the 4-step guide ↓</a></p>
     </section>
 
     <p class="intro">CrossSend is built for iPhone to Windows data transfer, iPhone to Android, Android to iPhone, and send between Mac and PC on the same Wi-Fi — without uploading to the cloud.</p>
@@ -75,22 +79,40 @@
       </div>
     </section>
 
-    <section class="steps">
-      <h2>How it works</h2>
-      <ol>
+    <section class="guide" id="guide">
+      <h2>How to use CrossSend</h2>
+      <ol class="guide-steps">
         <li>
-          <h3>Open</h3>
-          <p>Start CrossSend on the Mac or Windows PC.</p>
+          <span class="step-num">1</span>
+          <div>
+            <h3>Install on the computer</h3>
+            <p><strong>Mac:</strong> open the DMG and drag CrossSend to Applications. First launch: System Settings → Privacy &amp; Security → Open Anyway.</p>
+            <p><strong>Windows:</strong> unzip the folder, keep <code>public</code> next to <code>CrossSend.exe</code>, open it, and click <strong>Yes</strong> on the firewall prompt.</p>
+          </div>
         </li>
         <li>
-          <h3>Join</h3>
-          <p>Phones on the same Wi-Fi scan the code.</p>
+          <span class="step-num">2</span>
+          <div>
+            <h3>Start a session</h3>
+            <p>CrossSend opens the join page on the computer with a QR code and a link. Keep your phone on the same Wi-Fi as the computer.</p>
+          </div>
         </li>
         <li>
-          <h3>Send</h3>
-          <p>Tap a device. They accept. The file moves.</p>
+          <span class="step-num">3</span>
+          <div>
+            <h3>Join from the phone</h3>
+            <p>Scan the code with the iPhone Camera app or Android Chrome/Camera. Or type the <code>http://192.168…</code> link shown on the computer.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">4</span>
+          <div>
+            <h3>Send or receive</h3>
+            <p>Enter your name and tap <strong>Send a file</strong> or <strong>Receive a file</strong>. Tap the computer or person, choose a file, and they tap <strong>Accept</strong>. On iPhone tap <strong>Save</strong> for each file.</p>
+          </div>
         </li>
       </ol>
+      <p class="guide-note">Computer files go to <code>Downloads/CrossSend</code>. No account, no cloud upload.</p>
     </section>
 
     <section class="faq">
@@ -116,7 +138,23 @@
           <dt>Mac won't open it?</dt>
           <dd>Open System Settings, Privacy &amp; Security, then Open Anyway. Or run <code>xattr -dr com.apple.quarantine /Applications/CrossSend.app</code>.</dd>
         </div>
+        <div>
+          <dt>Phone can't connect?</dt>
+          <dd>Use the same Wi-Fi (not a Guest network). On Windows click Yes on the firewall prompt. If the link does not open, try the alternate address shown on the computer.</dd>
+        </div>
       </dl>
+    </section>
+
+    <section class="updates" id="updates">
+      <h2>Get launch updates</h2>
+      <p>Tell me when the iPhone and Android apps ship.</p>
+      <form id="updates-form" class="updates-form">
+        <label class="sr-only" for="updates-email">Email</label>
+        <input id="updates-email" type="email" name="email" required autocomplete="email" maxlength="120" placeholder="you@email.com">
+        <button class="btn solid" type="submit">Notify me</button>
+      </form>
+      <p id="updates-status" class="quiet" role="status"></p>
+      <p class="fine">Only CrossSend updates. No spam.</p>
     </section>
   </main>
 

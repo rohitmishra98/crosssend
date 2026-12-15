@@ -1,4 +1,5 @@
 import { mountEngagement } from './engagement.js';
+import { trackEvent } from './analytics.js';
 
 const app = document.querySelector('#app');
 const notes = new Map();
@@ -36,11 +37,18 @@ function guessPhoneName() {
   return 'Phone';
 }
 
+function phonePlatform() {
+  const agent = navigator.userAgent;
+  if (/iPhone|iPad|iPod/.test(agent)) return 'ios';
+  if (/Android/.test(agent)) return 'android';
+  return 'other';
+}
+
 async function boot() {
   const session = await fetch('/api/session').then((response) => response.json());
+  mountEngagement(session.role);
   if (session.role === 'host') startHost(session);
   else startGuest(session);
-  mountEngagement(session.role);
 }
 
 function joinHelp(session) {
@@ -76,7 +84,7 @@ function startHost(session) {
         <input id="name" type="text" maxlength="40" value="${esc(session.me.name)}" aria-label="Your name">
       </label>
     </header>
-    <p id="next" class="next">Same Wi-Fi required. Show this code to scan.</p>
+    <p id="next" class="next">Same Wi-Fi. Show the code below and scan it on your phone.</p>
     <div id="meter" class="meter" hidden><span id="meter-bar"></span></div>
     <button id="cancel-send" class="ghost" type="button" hidden>Cancel</button>
     <div id="peers" class="devices"></div>
@@ -85,9 +93,17 @@ function startHost(session) {
       <button id="show-code" class="solid" type="button">Show join code</button>
       <button id="show-add" class="ghost" type="button">Add a computer</button>
     </div>
-    <div id="code-panel" class="panel">
+    <div id="code-panel" class="panel join-panel">
+      <h2 class="panel-title">Join from your phone</h2>
+      <ol class="steps">
+        <li><span>1</span><p>Keep your phone on the same Wi-Fi.</p></li>
+        <li><span>2</span><p>Scan this code or type the link below.</p></li>
+        <li><span>3</span><p>On the phone choose <strong>Send a file</strong> or <strong>Receive a file</strong>.</p></li>
+        <li><span>4</span><p>Tap a device, pick a file, and they tap <strong>Accept</strong>.</p></li>
+      </ol>
       ${session.qr ? `<img class="qr" id="qr" alt="" src="${session.qr}">` : '<img class="qr" id="qr" alt="" hidden>'}
       <code id="phone-url">${esc(session.phoneUrl)}</code>
+      <p class="quiet qr-hint">On iPhone use Camera. On Android use Chrome or Camera.</p>
       <p id="net-help" class="quiet"${helpText ? '' : ' hidden'}>${esc(helpText)}</p>
     </div>
     <form id="add" class="add-row panel" hidden>
@@ -214,7 +230,7 @@ async function pollHost() {
     if (!codeTouched) document.querySelector('#code-panel').hidden = true;
   } else {
     next.className = 'next';
-    next.textContent = 'Same Wi-Fi required. Show this code to scan.';
+    next.textContent = 'Same Wi-Fi. Show the code below and scan it on your phone.';
   }
 }
 
@@ -508,26 +524,30 @@ function startGuest(session) {
     <header class="top">
       <p class="mark">CrossSend</p>
     </header>
-    <div id="step-intent">
-      <p class="next">Same Wi-Fi required. Connect to a device.</p>
-      <div class="choices">
-        <button id="pick-send" class="solid" type="button">Send</button>
-        <button id="pick-receive" class="ghost" type="button">Receive</button>
+    <div id="step-join">
+      <p class="next">You are on ${esc(session.me.name)}'s session. Same Wi-Fi is working.</p>
+      <div class="panel join-panel">
+        <h2 class="panel-title">How to connect</h2>
+        <ol class="steps">
+          <li><span>1</span><p>Enter your name below.</p></li>
+          <li><span>2</span><p>Choose <strong>Send a file</strong> or <strong>Receive a file</strong>.</p></li>
+          <li><span>3</span><p><strong>Send:</strong> tap the computer or person and pick a file. They tap Accept.</p></li>
+          <li><span>4</span><p><strong>Receive:</strong> wait and tap <strong>Save</strong> when a file arrives.</p></li>
+        </ol>
       </div>
+      <form id="join-form" class="join">
+        <label for="guest-name">Your name</label>
+        <input id="guest-name" type="text" maxlength="40" value="${esc(saved?.name || guessPhoneName())}" aria-label="Your name" autocomplete="name">
+        <div class="join-actions">
+          <button id="join-send" class="solid" type="submit" data-intent="send">Send a file</button>
+          <button id="join-receive" class="ghost" type="submit" data-intent="receive">Receive a file</button>
+        </div>
+        <p id="join-error" class="banner"></p>
+      </form>
     </div>
-    <div id="step-scan" class="panel" hidden>
-      <p class="next">Scan the CrossSend code on the computer.</p>
-      <p>Same Wi-Fi as <strong>${esc(session.me.name)}</strong>. The iOS and Android apps open the camera on this step.</p>
-      <button id="scanned" class="solid" type="button">Code scanned</button>
-    </div>
-    <form id="step-name" class="join" hidden>
-      <p class="next">Your name on this Wi-Fi</p>
-      <input id="guest-name" type="text" maxlength="40" value="${esc(saved?.name || guessPhoneName())}" aria-label="Your name" autocomplete="name">
-      <button id="connect" class="solid" type="submit">Connect</button>
-      <p id="join-error" class="banner"></p>
-    </form>
     <div id="guest-app" hidden>
       <p id="next" class="next">Connected.</p>
+      <p id="guest-guide" class="quiet guide-line">To send: tap a device and pick a file. To receive: leave this page open and tap Save. You can switch below.</p>
       <div id="meter" class="meter" hidden><span id="meter-bar"></span></div>
       <button id="cancel-send" class="ghost" type="button" hidden>Cancel</button>
       <div class="dock">
@@ -542,28 +562,24 @@ function startGuest(session) {
     </div>
   `;
 
-  const intent = { value: saved?.intent || '' };
-  const show = (id) => {
-    for (const step of ['step-intent', 'step-scan', 'step-name', 'guest-app']) {
-      document.querySelector(`#${step}`).hidden = step !== id;
-    }
+  const joinPanel = document.querySelector('#step-join');
+  const guestApp = document.querySelector('#guest-app');
+  const showGuest = (connected) => {
+    joinPanel.hidden = connected;
+    guestApp.hidden = !connected;
   };
 
-  document.querySelector('#pick-send').addEventListener('click', () => {
-    intent.value = 'send';
-    show('step-scan');
-  });
-  document.querySelector('#pick-receive').addEventListener('click', () => {
-    intent.value = 'receive';
-    show('step-scan');
-  });
-  document.querySelector('#scanned').addEventListener('click', () => show('step-name'));
-  document.querySelector('#step-name').addEventListener('submit', async (event) => {
+  const form = document.querySelector('#join-form');
+  const sendButton = document.querySelector('#join-send');
+  const receiveButton = document.querySelector('#join-receive');
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const button = document.querySelector('#connect');
+    const submitter = event.submitter;
+    const intentValue = submitter?.dataset.intent === 'receive' ? 'receive' : 'send';
     const error = document.querySelector('#join-error');
-    if (button.disabled) return;
-    button.disabled = true;
+    if (sendButton.disabled || receiveButton.disabled) return;
+    sendButton.disabled = true;
+    receiveButton.disabled = true;
     error.textContent = '';
     try {
       const name = document.querySelector('#guest-name').value.trim() || guessPhoneName();
@@ -575,19 +591,23 @@ function startGuest(session) {
       const guest = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(guest.error || 'Could not connect. Stay on this Wi-Fi and try again.');
       guest.name = name;
-      guest.intent = intent.value || 'send';
+      guest.intent = intentValue;
       sessionStorage.setItem('ferry-guest', JSON.stringify(guest));
-      show('guest-app');
+      trackEvent('guest_join', { role: 'guest', intent: intentValue, platform: phonePlatform() });
+      showGuest(true);
       connectGuest(guest);
     } catch (err) {
-      button.disabled = false;
+      sendButton.disabled = false;
+      receiveButton.disabled = false;
       error.textContent = err.message || 'Could not connect.';
     }
   });
 
   if (saved?.token && saved.intent) {
-    show('guest-app');
+    showGuest(true);
     connectGuest(saved);
+  } else {
+    trackEvent('guest_scan', { role: 'guest', platform: phonePlatform() });
   }
 }
 

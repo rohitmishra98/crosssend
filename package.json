@@ -1,6 +1,6 @@
 {
   "name": "crosssend",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "Send files from iPhone to Windows, Mac, and Android on the same Wi-Fi.",
@@ -10,6 +10,7 @@
   "scripts": {
     "start": "node server.mjs",
     "test": "node test/smoke.mjs",
+    "analytics": "node scripts/analytics-report.mjs",
     "verify:installers": "bash scripts/verify-installers.sh"
   },
   "dependencies": {

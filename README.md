@@ -17,17 +17,44 @@ GitHub Pages (`https://rohitmishra98.github.io/crosssend/`, folder `/`) still wo
 
 Download buttons use real file links with the `download` attribute. The top-right **Download** button picks Mac or Windows from the visitor’s device when it can.
 
-## Firebase analytics (free)
+## Onboarding guides
 
-Google Tag Manager is **optional**. Firebase Analytics covers page views, app opens, `download_click` (mac/windows), newsletter, and feedback events.
+- Landing `#guide` (“How to use CrossSend”): 4 numbered steps (install on Mac/Windows, start session,
+  join from phone, send/receive) plus a “First time?” link in the hero and a nav “How to use” link.
+- Host app code panel: “Join from your phone” 4-step guide above the QR.
+- Phone after scanning: one clear join screen (“How to connect”, name, **Send a file** / **Receive a
+  file**). There is no redundant “Code scanned” step. After joining, a one-line tip stays visible.
+- The in-app Updates/Feedback buttons stay manual; the newsletter modal no longer auto-opens after 8s.
 
-1. Create a Firebase project → add a **Web** app → copy the config object.
-2. Paste into root `analytics-config.js` and `public/analytics-config.js` (same values).
-3. Enable **Analytics** and create a **Firestore** database.
-4. Deploy rules from `firestore.rules.example` (create-only for `newsletter_subscribers` and `feedback`).
-5. Optional: set `gtmContainerId` in those config files if you still want GTM.
+## Firebase analytics, funnel, and email list (free)
 
-Until config is filled in, the site and app work; events and email storage are skipped.
+Google Analytics 4 is the free analytics backend; no extra vendor is needed. The config lives in
+root `analytics-config.js` and `public/analytics-config.js` (same values). The GA4 measurement ID
+(`G-WD2ZR8VRXF`) is loaded via gtag; GA4 sends the single automatic `page_view` (do not log a manual
+page_view or it double-counts). Firestore project is `crosssend-x`.
+
+Events:
+- Landing: `landing_ready`, `guide_view` (when the guide scrolls into view), `download_click`
+  (`platform`, `source` hero/nav, `file_name`, `link_url`; sent with `transport_type: 'beacon'`).
+- App (in new builds): `app_open` (`role` host/guest), `guest_scan`, `guest_join` (`intent`,
+  `platform`), plus `newsletter_signup` and `feedback_submit`.
+- Downloads: GitHub Releases API `download_count` is the source of truth for actual file downloads
+  (GA4 counts button clicks only, not completed file transfers).
+
+Email + feedback:
+- Landing “Get launch updates” form and the in-app Updates button write to Firestore
+  `newsletter_subscribers`; feedback goes to `feedback`. Rules in `firestore.rules.example` allow
+  create only (no public reads), so read/export from Firebase console or the report script.
+- Do not make these collections publicly readable.
+
+Report: `npm run analytics` prints GitHub release download totals immediately with no credentials.
+For GA4 unique visitors/events and Firestore subscribers in the terminal, set
+`GOOGLE_APPLICATION_CREDENTIALS` to a Firebase service-account JSON, add the service-account email
+as a Viewer on the GA4 property, and set `GA4_PROPERTY_ID` if auto-discovery finds none (optional
+`--days=28`). Without credentials, use:
+`https://analytics.google.com/analytics/web/` and
+`https://console.firebase.google.com/project/crosssend-x/firestore/data`. Keep service-account JSON
+outside the repo.
 
 ## SEO
 
@@ -87,9 +114,11 @@ iOS and Android apps are not in this build. Phones join from the browser.
    fetches the join URL) and the Windows zip (layout, no dev/secret files, PE exe).
 3. The GitHub Actions Windows job runs `npm test` on Windows, compiles the exe with the icon, boots
    it, and checks `/api/session` returns host + QR + favicon before uploading the zip artifact.
-4. After publishing a release, `scripts/deploy-landing.sh` and check the landing FAQ/links on
-   https://crosssend.netlify.app. A final real-device pass (phone + Windows PC on the same Wi-Fi) is
-   still the only proof that a specific router/network allows client-to-client traffic.
+4. After publishing a release, `scripts/deploy-landing.sh` and check the landing guide/FAQ/links on
+   https://crosssend.netlify.app. `npm run analytics` shows GitHub download counts and (with a
+   service-account JSON) GA4 visitors, funnel events, and email subscribers. A final real-device
+   pass (phone + Windows PC on the same Wi-Fi) is still the only proof that a specific router/network
+   allows client-to-client traffic.
 
 ## iPhone and Android
 

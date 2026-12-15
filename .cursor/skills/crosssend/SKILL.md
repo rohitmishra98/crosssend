@@ -31,7 +31,9 @@ CrossSend is the product name. The repo folder is still `ferry`. Internal protoc
 
 ## Landing page
 
-Root `index.html` and root `style.css` (landing only; app UI is `public/style.css`). Keep it short, in the shape of localsend.org: one headline, platform buttons, four one-line features, three steps, a short FAQ. Do not add long essays.
+Root `index.html` and root `style.css` (landing only; app UI is `public/style.css`). Keep it short, in the shape of localsend.org: one headline, platform buttons, four one-line features, a compact 4-step “How to use CrossSend” guide, a short FAQ, and a small updates email form. Do not add long essays.
+
+Guide requirements: step 1 must name both Mac (drag to Applications; Privacy & Security → Open Anyway) and Windows (unzip, keep `public` beside `CrossSend.exe`, click Yes on firewall prompt); step 2 start session/QR; step 3 scan with iPhone Camera / Android Chrome or type the LAN link; step 4 enter name, Send a file / Receive a file, tap device, Accept, Save on iPhone. On the phone join screen (`public/app.js`), use one clear join screen with the 4-step “How to connect” guide, name field, and Send/Receive buttons; never bring back the redundant “Code scanned” step. Host code panel has the matching “Join from your phone” 4-step guide.
 
 Footer, verbatim:
 
@@ -40,7 +42,16 @@ Made with ❤️🚀 in India
 A Product by Fynlo Labs - Rohit Mishra
 ```
 
-Download links: GitHub Releases on the public `rohitmishra98/crosssend` repo (`releases/latest/download/CrossSend.dmg` and `.../CrossSend-Windows.zip`, set in `downloadUrls` in root `analytics-config.js` and `public/analytics-config.js`). `ferry/downloads/` is gitignored — never commit the binaries. iOS and Android stay “soon”. Firebase config in root `analytics-config.js` and `public/analytics-config.js`. GTM optional. In-app **Feedback** and newsletter popup via `public/engagement.js`.
+Download links: GitHub Releases on the public `rohitmishra98/crosssend` repo (`releases/latest/download/CrossSend.dmg` and `.../CrossSend-Windows.zip`, set in `downloadUrls` in root `analytics-config.js` and `public/analytics-config.js`). `ferry/downloads/` is gitignored — never commit the binaries. iOS and Android stay “soon”. Firebase/GA4 config in root `analytics-config.js` and `public/analytics-config.js`; project `crosssend-x`, measurement ID `G-WD2ZR8VRXF`. In-app **Feedback** and **Updates** buttons are manual (no auto-popup) via `public/engagement.js`.
+
+### Analytics, funnel, email list
+
+- GA4 is the free analytics backend (no extra vendor needed). Load gtag directly from `measurementId`; GA4 auto-sends the one `page_view`. Never also log a manual `page_view` — it double-counts.
+- Landing events: `landing_ready`, `guide_view` (IntersectionObserver on `#guide`), `download_click` (`platform`, `source` hero/nav, `file_name`, `link_url`, `transport_type: 'beacon'`), `newsletter_signup`. App events: `app_open` (`role`), `guest_scan`, `guest_join` (`intent`, `platform`), `newsletter_signup`, `feedback_submit`.
+- Actual downloads: GitHub Release asset `download_count` (via API/`npm run analytics`), not GA4. GitHub counts file downloads including self/tests.
+- Emails go to Firestore project `crosssend-x`, collection `newsletter_subscribers` (landing form and in-app Updates). Feedback goes to `feedback`. Rules (`firestore.rules.example`) are create-only; view at https://console.firebase.google.com/project/crosssend-x/firestore/data or via `npm run analytics` with a service account. Never make these collections public-readable.
+- `scripts/analytics-report.mjs` (`npm run analytics`, optional `--days=28`): prints GitHub downloads with no credentials; with `GOOGLE_APPLICATION_CREDENTIALS` pointing to a Firebase service-account JSON (outside repo) it also prints GA4 unique visitors/event counts and Firestore subscribers count/list; add the service account as GA4 Viewer and set `GA4_PROPERTY_ID` if auto-discovery finds none. Keep service-account JSON out of git.
+- Deploy landing with `scripts/deploy-landing.sh` after landing JS/HTML changes. App analytics/UI changes only reach phones after rebuilding installers and publishing a release (ask user before publishing).
 
 ## Hosting (Netlify)
 
@@ -110,7 +121,8 @@ Copy this whole folder (including `.cursor/skills/`). On the new machine: Node 2
 - Windows exe icon: Bun only accepts `--windows-icon` when compiling on Windows, so the release Windows zip is built by `.github/workflows/build-installers.yml` on `windows-latest` (also runs `npm test`, boots the compiled exe, checks `/api/session` + favicon, uploads artifact). Local mac cross-compile is a fallback without the embedded exe icon. Download the artifact (`gh run download`) into `dist/CrossSend-Windows.zip` before verifying/publishing.
 - macOS Gatekeeper: builds are ad-hoc signed unless `SIGN_IDENTITY` (+ optional `NOTARY_PROFILE`) is set, so other Macs warn on first launch. Testers use System Settings → Privacy & Security → Open Anyway, or `xattr -dr com.apple.quarantine /Applications/CrossSend.app`; DMG includes `Read Me First.txt` and landing FAQ has the same note. Only a Developer ID + notarization removes the warning.
 - Windows Firewall: server binds `0.0.0.0`; on first `win32` run it elevates once via PowerShell (`New-NetFirewallRule -DisplayName CrossSend -Program <exe> -Profile Any`) and stores `~/.ferry/firewall-rule.txt`; `FERRY_NO_FIREWALL=1` skips it. Join URL prefers the default-route adapter, ignores 169.254 and virtual adapters; host page lists alternate URLs and firewall hint. Windows zip ships `Read Me.txt`.
-- Verify: `npm test` (smoke + LAN join URL/QR/host-API/favicon checks), `npm run verify:installers` (DMG contents/icon/codesign/boot/join URL + zip layout/PE), Windows CI job, then redeploy landing if copy changed.
+- Landing `#guide` guide, host QR guide panel, and the single-screen phone join guide (Send/Receive buttons, no “Code scanned” step). No auto newsletter popup.
+- Verify: `npm test` (smoke + LAN join URL/QR/host-API/favicon/guide markers), `npm run verify:installers` (DMG contents/icon/codesign/boot/join URL + zip layout/PE), Windows CI job, `npm run analytics`, then redeploy landing if copy changed. Do not publish a public release without asking.
 - Rebuild installers only when the user asks. Static files are `Cache-Control: no-store`; phone UI changes need a tab close and a fresh scan. `server.mjs` changes need a restart.
 - Do not build an iOS IPA here. No Xcode. Do not wrap the computer page in a webview for the App Store.
 

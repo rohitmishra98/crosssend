@@ -1,7 +1,5 @@
 import { initAnalytics, trackEvent, submitNewsletter, submitFeedback } from './analytics.js';
 
-const NEWSLETTER_KEY = 'crosssend-newsletter-done';
-
 function esc(value) {
   return String(value ?? '').replace(/[&<>"']/g, (char) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -44,18 +42,21 @@ function openFeedback(role) {
   root.querySelector('#feedback-form').addEventListener('submit', async (event) => {
     event.preventDefault();
     const form = event.target;
+    const button = form.querySelector('button[type="submit"]');
     const error = root.querySelector('#feedback-error');
     error.textContent = '';
+    if (button.disabled) return;
+    button.disabled = true;
     try {
       await submitFeedback({
         email: form.email.value,
         message: form.message.value,
         meta: { source: 'app', role },
       });
-      trackEvent('feedback_sent', { role });
       close();
     } catch (err) {
       error.textContent = err.message || 'Could not send.';
+      button.disabled = false;
     }
   });
 }
@@ -74,27 +75,29 @@ function openNewsletter(role) {
     </form>
   `);
   root.querySelector('.modal-skip').addEventListener('click', () => {
-    try { localStorage.setItem(NEWSLETTER_KEY, 'skip'); } catch { /* ignore */ }
     trackEvent('newsletter_dismiss', { role });
     close();
   });
   root.querySelector('#newsletter-form').addEventListener('submit', async (event) => {
     event.preventDefault();
     const form = event.target;
+    const button = form.querySelector('button[type="submit"]');
     const error = root.querySelector('#newsletter-error');
     error.textContent = '';
+    if (button.disabled) return;
+    button.disabled = true;
     try {
       await submitNewsletter(form.email.value, { source: 'app', platform: role });
-      try { localStorage.setItem(NEWSLETTER_KEY, 'done'); } catch { /* ignore */ }
       close();
     } catch (err) {
       error.textContent = err.message || 'Could not subscribe.';
+      button.disabled = false;
     }
   });
 }
 
-export async function mountEngagement(role) {
-  await initAnalytics({ source: 'app', role });
+export function mountEngagement(role) {
+  initAnalytics({ source: 'app', role });
   trackEvent('app_open', { role });
 
   const bar = document.createElement('div');
@@ -106,10 +109,4 @@ export async function mountEngagement(role) {
   document.body.appendChild(bar);
   bar.querySelector('#open-feedback').addEventListener('click', () => openFeedback(role));
   bar.querySelector('#open-newsletter').addEventListener('click', () => openNewsletter(role));
-
-  let seen = '';
-  try { seen = localStorage.getItem(NEWSLETTER_KEY) || ''; } catch { /* ignore */ }
-  if (!seen) {
-    window.setTimeout(() => openNewsletter(role), 8000);
-  }
 }

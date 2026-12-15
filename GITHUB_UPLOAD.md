@@ -7,8 +7,9 @@ Older path: `https://rohitmishra98.github.io/crosssend/` (GitHub Pages, deprecat
 ## Netlify setup
 
 The marketing site is the **root `index.html`** plus `style.css`, `landing.js`, `analytics.js`,
-`analytics-config.js`, `robots.txt`, `sitemap.xml`. `netlify.toml` sets
-`publish = "."` and a no-op build command, so Netlify never treats this as a Node app.
+`analytics-config.js`, `robots.txt`, `sitemap.xml`, `favicon.svg`, `favicon.ico`,
+`apple-touch-icon.png`. `netlify.toml` sets `publish = "."` and a no-op build command, so Netlify
+never treats this as a Node app.
 
 Deploy from this folder:
 
@@ -38,7 +39,8 @@ buttons in `index.html`.
 | Path | Purpose |
 |--------|---------|
 | `index.html` | Landing page |
-| `style.css`, `landing.js`, `analytics.js`, `analytics-config.js` | Site + Firebase |
+| `style.css`, `landing.js`, `analytics.js`, `analytics-config.js` | Site + Firebase/GA4 analytics |
+| `scripts/analytics-report.mjs` | `npm run analytics`: GitHub downloads + optional GA4/Firestore report |
 | `robots.txt`, `sitemap.xml` | SEO |
 | `public/`, `server.mjs`, `package.json`, `scripts/` | LAN transfer app source |
 | `downloads/`, `dist/` | Local installer output, gitignored — never upload to Netlify |

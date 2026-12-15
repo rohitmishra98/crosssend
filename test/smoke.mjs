@@ -101,6 +101,11 @@ try {
     if (!joinPage.ok) throw new Error(`phone URL did not open: ${hostSession.phoneUrl}`);
     const icon = await fetch(`http://127.0.0.1:${mac.port}/favicon.svg`);
     if (!icon.ok) throw new Error('app favicon was not served');
+    const appJs = await fetch(`http://${lan}:${mac.port}/app.js`);
+    const appSource = await appJs.text();
+    if (!appSource.includes('Join from your phone') || !appSource.includes('How to connect') || !appSource.includes('guest_join')) {
+      throw new Error('host/guest setup guide is missing from the served app');
+    }
     console.log(`LAN join check passed: http://${lan}:${mac.port}`);
   } else {
     console.log('No LAN interface detected; skipped LAN URL checks.');

@@ -196,12 +196,29 @@ button { cursor: pointer; }
   font-size: 18px;
 }
 
+.join-panel { text-align: center; }
+.join-panel .steps { text-align: left; margin-bottom: 14px; }
+.panel-title {
+  margin: 0 0 12px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal-deep);
+}
+.join-panel code {
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
 .qr {
+  display: block;
   width: 180px;
   height: 180px;
+  margin: 12px auto 0;
   background: white;
   border-radius: 16px;
 }
+.qr-hint { margin: 8px 0 0; }
+.guide-line { margin: 10px 0 0; }
 
 .steps {
   list-style: none;
@@ -228,6 +245,13 @@ button { cursor: pointer; }
   color: white;
   font-weight: 700;
 }
+.steps li p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.steps li strong { color: var(--ink); }
 
 .recent { list-style: none; padding: 0; margin: 18px 0 0; }
 .recent li { padding: 8px 0; border-bottom: 1px solid var(--line); }
@@ -265,8 +289,24 @@ button { cursor: pointer; }
   font-weight: 650;
 }
 
-.join { margin-top: 28px; display: grid; gap: 16px; max-width: 420px; }
+.join { margin-top: 28px; display: grid; gap: 12px; max-width: 420px; }
+.join label { font-size: 14px; font-weight: 650; }
+.join input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: #fff;
+}
 .join .solid { justify-self: stretch; min-height: 52px; }
+.join-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.join-actions button { width: 100%; min-height: 48px; }
+.join-actions button:disabled { opacity: 0.6; cursor: wait; }
 
 .save {
   display: block;

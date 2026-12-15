@@ -1,34 +1,79 @@
 import { firebaseConfig, gtmContainerId } from './analytics-config.js';
 
-let analytics = null;
-let db = null;
-let ready = false;
+let gaReady = false;
+let firestorePromise = null;
 
 function configured() {
   return Boolean(firebaseConfig?.projectId && firebaseConfig?.appId);
 }
 
-export async function initAnalytics(context = {}) {
-  if (ready) return;
-  if (gtmContainerId) injectGtm(gtmContainerId);
-  if (!configured()) return;
-  const { initializeApp } = await import('https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js');
-  const { getAnalytics, logEvent, isSupported } = await import('https://www.gstatic.com/firebasejs/11.6.0/firebase-analytics.js');
-  const { getFirestore } = await import('https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js');
-  const app = initializeApp(firebaseConfig);
-  db = getFirestore(app);
-  if (await isSupported()) {
-    analytics = getAnalytics(app);
-    logEvent(analytics, 'page_view', { page_location: location.href, ...context });
+function ensureGtag() {
+  window.dataLayer = window.dataLayer || [];
+  if (!window.gtag) {
+    window.gtag = function gtag() {
+      window.dataLayer.push(arguments);
+    };
   }
-  ready = true;
+  return window.gtag;
+}
+
+function loadGtag() {
+  const id = firebaseConfig?.measurementId;
+  if (!id || typeof document === 'undefined') return;
+  ensureGtag();
+  if (!document.querySelector('script[data-crosssend-gtag]')) {
+    const script = document.createElement('script');
+    script.async = true;
+    script.dataset.crosssendGtag = id;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
+    document.head.appendChild(script);
+  }
+  window.gtag('js', new Date());
+  // GA4 sends page_view once here. Do not also log a manual page_view event.
+  window.gtag('config', id, { send_page_view: true });
+}
+
+export function initAnalytics(context = {}) {
+  if (gaReady) return;
+  gaReady = true;
+  if (gtmContainerId) injectGtm(gtmContainerId);
+  loadGtag();
+  if (context?.source) {
+    ensureGtag()('set', 'user_properties', {
+      crosssend_source: context.source,
+      ...(context.role ? { crosssend_role: context.role } : {}),
+    });
+  }
 }
 
 export function trackEvent(name, params = {}) {
-  if (!analytics) return;
-  import('https://www.gstatic.com/firebasejs/11.6.0/firebase-analytics.js').then(({ logEvent }) => {
-    logEvent(analytics, name, params);
-  });
+  if (!firebaseConfig?.measurementId) return;
+  ensureGtag()('event', name, params);
+}
+
+async function loadFirestore() {
+  const [{ initializeApp, getApps, getApp }, firestore] = await Promise.all([
+    import('https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js'),
+    import('https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js'),
+  ]);
+  const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+  return {
+    db: firestore.getFirestore(app),
+    collection: firestore.collection,
+    addDoc: firestore.addDoc,
+    serverTimestamp: firestore.serverTimestamp,
+  };
+}
+
+function getFirestoreKit() {
+  if (!configured()) return Promise.resolve(null);
+  if (!firestorePromise) {
+    firestorePromise = loadFirestore().catch((error) => {
+      firestorePromise = null;
+      throw error;
+    });
+  }
+  return firestorePromise;
 }
 
 export async function submitNewsletter(email, meta = {}) {
@@ -36,32 +81,44 @@ export async function submitNewsletter(email, meta = {}) {
   if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
     throw new Error('Enter a valid email.');
   }
-  trackEvent('newsletter_signup', { source: meta.source || 'unknown' });
-  if (!db) return { ok: true, stored: false };
-  const { collection, addDoc, serverTimestamp } = await import('https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js');
-  await addDoc(collection(db, 'newsletter_subscribers'), {
-    email: trimmed,
-    source: meta.source || 'unknown',
-    platform: meta.platform || navigator.platform || '',
-    createdAt: serverTimestamp(),
-  });
+  const kit = await getFirestoreKit().catch(() => null);
+  if (!kit) {
+    throw new Error('Could not save your email right now. Check your connection and try again.');
+  }
+  try {
+    await kit.addDoc(kit.collection(kit.db, 'newsletter_subscribers'), {
+      email: trimmed,
+      source: meta.source || 'unknown',
+      platform: meta.platform || navigator.platform || '',
+      createdAt: kit.serverTimestamp(),
+    });
+  } catch {
+    throw new Error('Could not save your email right now. Please try again.');
+  }
+  trackEvent('newsletter_signup', { source: meta.source || 'unknown', platform: meta.platform || '' });
   return { ok: true, stored: true };
 }
 
 export async function submitFeedback({ email, message, meta = {} }) {
   const text = String(message || '').trim();
   if (!text) throw new Error('Tell us what you think.');
+  const kit = await getFirestoreKit().catch(() => null);
+  if (!kit) {
+    throw new Error('Could not send feedback right now. Check your connection and try again.');
+  }
+  try {
+    await kit.addDoc(kit.collection(kit.db, 'feedback'), {
+      email: String(email || '').trim(),
+      message: text.slice(0, 5000),
+      source: meta.source || 'unknown',
+      role: meta.role || '',
+      page: location.pathname,
+      createdAt: kit.serverTimestamp(),
+    });
+  } catch {
+    throw new Error('Could not send feedback right now. Please try again.');
+  }
   trackEvent('feedback_submit', { source: meta.source || 'unknown', role: meta.role || '' });
-  if (!db) return { ok: true, stored: false };
-  const { collection, addDoc, serverTimestamp } = await import('https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js');
-  await addDoc(collection(db, 'feedback'), {
-    email: String(email || '').trim(),
-    message: text.slice(0, 5000),
-    source: meta.source || 'unknown',
-    role: meta.role || '',
-    page: location.pathname,
-    createdAt: serverTimestamp(),
-  });
   return { ok: true, stored: true };
 }
 
