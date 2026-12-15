@@ -126,7 +126,22 @@ else
   if grep -Eq 'node_modules|\.env|downloads/|\.tmp-test' "$LIST"; then fail "archive contains files that must not ship"; else pass "no dev or secret files"; fi
   if [ "$(unzip -p "$ZIP" CrossSend-Windows/CrossSend.exe | head -c 2)" = "MZ" ]; then pass "CrossSend.exe is a PE executable"; else fail "CrossSend.exe is not a PE executable"; fi
   SIZE="$(unzip -l "$ZIP" CrossSend-Windows/CrossSend.exe | awk 'NR==4 {print $1}')"
-  if [ "${SIZE:-0}" -gt 10000000 ]; then pass "CrossSend.exe size $SIZE bytes"; else fail "CrossSend.exe looks too small ($SIZE bytes)"; fi
+  if [ "${SIZE:-0}" -gt 10000000 ] && [ "${SIZE:-0}" -lt 500000000 ]; then pass "CrossSend.exe size $SIZE bytes"; else fail "CrossSend.exe size looks wrong ($SIZE bytes)"; fi
+  ICON_COUNT="$(python3 - "$ZIP" "$ROOT/assets/CrossSend.ico" <<'PY' 2>/dev/null || true
+import struct, subprocess, sys
+zip_path, ico_path = sys.argv[1], sys.argv[2]
+exe = subprocess.check_output(['unzip', '-p', zip_path, 'CrossSend-Windows/CrossSend.exe'])
+ico = open(ico_path, 'rb').read()
+_, _, count = struct.unpack_from('<HHH', ico, 0)
+found = 0
+for i in range(count):
+    w, h, cc, r, pl, bc, sz, off = struct.unpack_from('<BBBBHHII', ico, 6 + 16 * i)
+    if sz > 2000 and ico[off:off + sz] in exe:
+        found += 1
+print(found)
+PY
+)"
+  if [ "${ICON_COUNT:-0}" -ge 1 ]; then pass "app icon embedded in CrossSend.exe ($ICON_COUNT PNG sizes)"; else fail "CrossSend.exe has no embedded CrossSend.ico (use the Windows CI artifact)"; fi
 fi
 
 echo "== Checksums"
