@@ -111,6 +111,27 @@ try {
     console.log('No LAN interface detected; skipped LAN URL checks.');
   }
 
+  // Landing/app/doc markers: Mac note in collapsed troubleshooting (not the FAQ),
+  // dark-theme toggle in both UIs, Stop sharing + Leave session in the app.
+  const landingHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const landingCss = fs.readFileSync(path.join(root, 'style.css'), 'utf8');
+  const appCss = fs.readFileSync(path.join(root, 'public', 'style.css'), 'utf8');
+  const appJsSource = fs.readFileSync(path.join(root, 'public', 'app.js'), 'utf8');
+  const troubleshootingDoc = fs.readFileSync(path.join(root, 'docs', 'troubleshooting.md'), 'utf8');
+  if (landingHtml.includes('<dt>Mac won')) throw new Error('Mac note is back in the landing FAQ');
+  for (const marker of ['id="troubleshooting"', "Mac won't open CrossSend", 'xattr -dr com.apple.quarantine /Applications/CrossSend.app', 'id="theme-toggle"', 'crosssend-theme']) {
+    if (!landingHtml.includes(marker)) throw new Error(`landing is missing marker: ${marker}`);
+  }
+  if (!landingCss.includes(':root[data-theme="dark"]') || !appCss.includes(':root[data-theme="dark"]')) {
+    throw new Error('dark theme variables are missing from landing or app CSS');
+  }
+  for (const marker of ['Stop sharing', '/api/shutdown', 'Sharing stopped', 'Leave session', '/api/guest/leave', 'data-theme-toggle']) {
+    if (!appJsSource.includes(marker)) throw new Error(`app is missing marker: ${marker}`);
+  }
+  if (!troubleshootingDoc.includes('/api/shutdown') || !troubleshootingDoc.includes('xattr -dr com.apple.quarantine')) {
+    throw new Error('docs/troubleshooting.md is missing implementation notes');
+  }
+
   const macHello = (await json(`http://127.0.0.1:${mac.port}/v1/hello`)).body;
   const seen = await until('peer list', async () => {
     const state = (await json(`http://127.0.0.1:${windows.port}/api/state`)).body;
@@ -203,6 +224,27 @@ try {
     throw new Error('iPhone cannot see Android');
   }
 
+  const leaver = (await json(`http://127.0.0.1:${mac.port}/api/guests`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name: 'Leaver phone' }),
+  })).body;
+  const leave = await json(`http://127.0.0.1:${mac.port}/api/guest/leave`, {
+    method: 'POST',
+    headers: { 'X-Ferry-Guest': leaver.token },
+  });
+  if (!leave.response.ok) throw new Error('guest leave failed');
+  const pingAfterLeave = await json(`http://127.0.0.1:${mac.port}/api/guest/ping`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Ferry-Guest': leaver.token },
+    body: JSON.stringify({ name: 'Leaver phone' }),
+  });
+  if (pingAfterLeave.response.status !== 401) throw new Error('left guest token still works');
+  const stateAfterLeave = (await json(`http://127.0.0.1:${mac.port}/api/state`)).body;
+  if (stateAfterLeave.peers?.some((peer) => peer.name === 'Leaver phone')) {
+    throw new Error('left guest still listed on the host');
+  }
+
   async function phoneToPhone(from, to, name, text) {
     const file = Buffer.from(text);
     const prepare = json(`http://127.0.0.1:${mac.port}/api/guest/offers`, {
@@ -261,6 +303,19 @@ try {
 
   const hidden = await json(`http://127.0.0.1:${windows.port}/v1/hello`);
   if (!hidden.response.ok || hidden.body.name !== 'Windows PC') throw new Error('hello failed');
+
+  // Stop sharing: loopback only, then the process exits and the port goes quiet.
+  const shutdownPc = start('ShutdownPC', 48734, 48732);
+  await until('shutdown hello', async () => (await json(`http://127.0.0.1:${shutdownPc.port}/v1/hello`)).response.ok);
+  if (lan) {
+    const guestStop = await json(`http://${lan}:${shutdownPc.port}/api/shutdown`, { method: 'POST' });
+    if (guestStop.response.status !== 403) throw new Error('LAN guests should not be able to stop sharing');
+  }
+  const stop = await json(`http://127.0.0.1:${shutdownPc.port}/api/shutdown`, { method: 'POST' });
+  if (!stop.response.ok || stop.body.stopping !== true) throw new Error('stop sharing was not accepted');
+  await until('shutdown process exit', async () => (shutdownPc.child.closed !== undefined ? true : null));
+  const afterStop = await json(`http://127.0.0.1:${shutdownPc.port}/v1/hello`);
+  if (afterStop.response.ok) throw new Error('port still answers after Stop sharing');
 
   console.log('CrossSend smoke test passed');
 } catch (error) {

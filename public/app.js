@@ -44,7 +44,37 @@ function phonePlatform() {
   return 'other';
 }
 
+const THEME_KEY = 'crosssend-theme';
+
+function applyTheme(theme) {
+  const next = theme === 'dark' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = next;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = next === 'dark' ? '#0e1513' : '#084e4a';
+  document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+    button.textContent = next === 'dark' ? 'Light' : 'Dark';
+    button.setAttribute('aria-pressed', String(next === 'dark'));
+  });
+}
+
+function themeToggleHtml() {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  return `<button class="theme-toggle ghost" type="button" data-theme-toggle aria-pressed="${dark}">${dark ? 'Light' : 'Dark'}</button>`;
+}
+
+function bindThemeToggles() {
+  document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem(THEME_KEY, next); } catch { /* private mode */ }
+      applyTheme(next);
+      trackEvent('theme_change', { theme: next, source: 'app' });
+    });
+  });
+}
+
 async function boot() {
+  applyTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
   const session = await fetch('/api/session').then((response) => response.json());
   mountEngagement(session.role);
   if (session.role === 'host') startHost(session);
@@ -80,9 +110,12 @@ function startHost(session) {
   app.innerHTML = `
     <header class="top">
       <p class="mark">CrossSend</p>
-      <label class="name-pill">You
-        <input id="name" type="text" maxlength="40" value="${esc(session.me.name)}" aria-label="Your name">
-      </label>
+      <span class="top-actions">
+        <label class="name-pill">You
+          <input id="name" type="text" maxlength="40" value="${esc(session.me.name)}" aria-label="Your name">
+        </label>
+        ${themeToggleHtml()}
+      </span>
     </header>
     <p id="next" class="next">Same Wi-Fi. Show the code below and scan it on your phone.</p>
     <div id="meter" class="meter" hidden><span id="meter-bar"></span></div>
@@ -92,6 +125,7 @@ function startHost(session) {
     <div class="dock">
       <button id="show-code" class="solid" type="button">Show join code</button>
       <button id="show-add" class="ghost" type="button">Add a computer</button>
+      <button id="stop-sharing" class="ghost danger" type="button">Stop sharing</button>
     </div>
     <div id="code-panel" class="panel join-panel">
       <h2 class="panel-title">Join from your phone</h2>
@@ -121,6 +155,69 @@ function startHost(session) {
     document.querySelector('#code-panel').hidden = false;
   });
   document.querySelector('#cancel-send').addEventListener('click', () => activeTransfer?.abort());
+  bindThemeToggles();
+
+  let hostEvents = null;
+  let stopArmed = false;
+  let stopTimer = 0;
+  const stopButton = document.querySelector('#stop-sharing');
+  function resetStop() {
+    stopArmed = false;
+    clearTimeout(stopTimer);
+    stopButton.classList.remove('armed');
+    stopButton.textContent = 'Stop sharing';
+    stopButton.disabled = false;
+  }
+  function showStopped() {
+    clearInterval(pollTimer);
+    hostEvents?.close();
+    app.innerHTML = `
+      <header class="top">
+        <p class="mark">CrossSend</p>
+        ${themeToggleHtml()}
+      </header>
+      <div class="panel stopped">
+        <h2 class="panel-title">Sharing stopped</h2>
+        <p>CrossSend is closed on this computer and its port is free. Phones can no longer join this session.</p>
+        <p class="quiet">You can close this browser tab.</p>
+      </div>
+    `;
+    bindThemeToggles();
+    // Browsers only let a script close a tab it opened; when that is not
+    // allowed, the message above tells the user to close the tab themselves.
+    setTimeout(() => { try { window.close(); } catch { /* keep the stopped screen */ } }, 350);
+  }
+  stopButton.addEventListener('click', async () => {
+    if (stopButton.disabled) return;
+    if (transferLock) {
+      const next = document.querySelector('#next');
+      if (next) { next.className = 'next wait'; next.textContent = 'Cancel the send first, then stop sharing.'; }
+      return;
+    }
+    if (!stopArmed) {
+      stopArmed = true;
+      stopButton.classList.add('armed');
+      stopButton.textContent = 'Tap again to stop sharing';
+      stopTimer = setTimeout(resetStop, 4000);
+      const next = document.querySelector('#next');
+      if (next) { next.className = 'next wait'; next.textContent = 'Stopping closes CrossSend here and frees its port. Phones will be disconnected.'; }
+      return;
+    }
+    clearTimeout(stopTimer);
+    stopButton.disabled = true;
+    stopButton.textContent = 'Stopping…';
+    try {
+      const response = await fetch('/api/shutdown', { method: 'POST' });
+      if (!response.ok) throw new Error('Could not stop sharing.');
+      trackEvent('sharing_stopped', { role: 'host' });
+      showStopped();
+    } catch {
+      resetStop();
+      const next = document.querySelector('#next');
+      if (next) { next.className = 'next wait'; next.textContent = 'Could not stop sharing. Try again.'; }
+    }
+  });
+
   renderHistory();
   document.querySelector('#show-add').addEventListener('click', () => {
     const form = document.querySelector('#add');
@@ -186,7 +283,7 @@ function startHost(session) {
     stageFiles([...event.dataTransfer.files]);
   });
 
-  const events = new EventSource('/api/events');
+  const events = hostEvents = new EventSource('/api/events');
   events.addEventListener('inbox', (event) => {
     inbox = JSON.parse(event.data).filter((offer) => offer.direction === 'in');
     renderInbox();
@@ -523,6 +620,7 @@ function startGuest(session) {
   app.innerHTML = `
     <header class="top">
       <p class="mark">CrossSend</p>
+      ${themeToggleHtml()}
     </header>
     <div id="step-join">
       <p class="next">You are on ${esc(session.me.name)}'s session. Same Wi-Fi is working.</p>
@@ -552,6 +650,7 @@ function startGuest(session) {
       <button id="cancel-send" class="ghost" type="button" hidden>Cancel</button>
       <div class="dock">
         <button id="switch-mode" class="ghost" type="button">Send a file</button>
+        <button id="leave-session" class="ghost" type="button">Leave session</button>
       </div>
       <div id="guest-peers" class="devices"></div>
       <p id="guest-note" class="quiet"></p>
@@ -562,6 +661,7 @@ function startGuest(session) {
     </div>
   `;
 
+  bindThemeToggles();
   const joinPanel = document.querySelector('#step-join');
   const guestApp = document.querySelector('#guest-app');
   const showGuest = (connected) => {
@@ -646,6 +746,8 @@ function connectGuest(guest) {
   const waitingSaves = new Map();
   let phones = [];
   let sending = false;
+  let guestEvents = null;
+  let leftSession = false;
 
   function renderSaves() {
     const ready = document.querySelector('#ready');
@@ -739,6 +841,26 @@ function connectGuest(guest) {
     sessionStorage.setItem('ferry-guest', JSON.stringify(guest));
     renderPhones();
   });
+  document.querySelector('#leave-session').addEventListener('click', async () => {
+    if (leftSession) return;
+    leftSession = true;
+    try {
+      await fetch('/api/guest/leave', { method: 'POST', headers: { 'X-Ferry-Guest': guest.token } });
+    } catch { /* the session may already be gone; leaving locally still works */ }
+    sessionStorage.removeItem('ferry-guest');
+    clearInterval(refreshTimer);
+    clearInterval(pingTimer);
+    guestEvents?.close();
+    document.querySelector('#guest-app').hidden = true;
+    document.querySelector('#step-join').hidden = false;
+    for (const id of ['#join-send', '#join-receive']) {
+      const button = document.querySelector(id);
+      if (button) button.disabled = false;
+    }
+    const error = document.querySelector('#join-error');
+    if (error) error.textContent = '';
+    trackEvent('guest_leave', { role: 'guest', intent: guest.intent, platform: phonePlatform() });
+  });
   renderHistory();
 
   peersEl.addEventListener('click', (event) => {
@@ -753,10 +875,10 @@ function connectGuest(guest) {
     picker.click();
   });
 
-  setInterval(refreshPhones, 1500);
+  const refreshTimer = setInterval(refreshPhones, 1500);
   refreshPhones();
 
-  setInterval(async () => {
+  const pingTimer = setInterval(async () => {
     const response = await fetch('/api/guest/ping', {
       method: 'POST',
       headers,
@@ -768,7 +890,7 @@ function connectGuest(guest) {
     }
   }, 3000);
 
-  const events = new EventSource(`/api/guest/events?token=${encodeURIComponent(guest.token)}`);
+  const events = guestEvents = new EventSource(`/api/guest/events?token=${encodeURIComponent(guest.token)}`);
   events.addEventListener('inbox', (event) => {
     inbox = JSON.parse(event.data);
     renderGuestInbox(guest);

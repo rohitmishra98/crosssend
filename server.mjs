@@ -284,6 +284,8 @@ function inboxSnapshot() {
 let httpPort = DEFAULT_HTTP_PORT;
 let udpSocket = null;
 let bonjour = null;
+let discoveryTimers = [];
+let shuttingDown = false;
 
 function startDiscovery() {
   udpSocket = dgram.createSocket({ type: 'udp4', reuseAddr: true });
@@ -313,7 +315,7 @@ function startDiscovery() {
     }
   });
 
-  setInterval(() => {
+  discoveryTimers.push(setInterval(() => {
     if (!visible || !udpSocket) return;
     const packet = Buffer.from(JSON.stringify({
       v: 1,
@@ -328,12 +330,12 @@ function startDiscovery() {
         // Windows often refuses the global broadcast address. The subnet broadcast still goes out.
       }
     }
-  }, 2000);
+  }, 2000));
 
   refreshPinned().catch(() => {});
-  setInterval(() => {
+  discoveryTimers.push(setInterval(() => {
     refreshPinned().catch(() => {});
-  }, 2000);
+  }, 2000));
 
   startMdns().catch((error) => {
     console.error('mDNS unavailable:', error.message);
@@ -432,7 +434,7 @@ function expireStale() {
   }
 }
 
-setInterval(expireStale, 3000);
+const expireTimer = setInterval(expireStale, 3000);
 
 function createIncoming({ fromId, fromName, fileName, size, guestId, guestToken, direction = 'in' }) {
   const pending = [...offers.values()].filter((offer) => offer.status === 'pending').length;
@@ -748,6 +750,39 @@ async function waitForRemote(peer, offerId, left) {
 
 const outgoing = new Map();
 
+function closeSseClients(guestId = null) {
+  for (const client of [...sseClients]) {
+    if (guestId !== null && client.guestId !== guestId) continue;
+    try { client.res.end(); } catch {}
+    sseClients.delete(client);
+  }
+}
+
+// Stop sharing (host only): free the HTTP port, stop UDP/mDNS discovery,
+// end live event streams, then exit so no headless process keeps the port.
+function shutdownServer() {
+  if (shuttingDown) return;
+  shuttingDown = true;
+  console.log(`CrossSend stopped. Port ${httpPort} is free.`);
+  clearInterval(expireTimer);
+  for (const timer of discoveryTimers) clearInterval(timer);
+  discoveryTimers = [];
+  try { udpSocket?.close(); } catch {}
+  udpSocket = null;
+  try { bonjour?.unpublishAll(() => {}); } catch {}
+  try { bonjour?.destroy(() => {}); } catch {}
+  bonjour = null;
+  closeSseClients();
+  try {
+    server.close(() => process.exit(0));
+  } catch {
+    process.exit(0);
+    return;
+  }
+  try { server.closeAllConnections?.(); } catch {}
+  setTimeout(() => process.exit(0), 1200);
+}
+
 async function handleLocalApi(req, res, url) {
   if (url.pathname === '/api/session' && req.method === 'GET') {
     const host = isLoopback(req);
@@ -842,6 +877,17 @@ async function handleLocalApi(req, res, url) {
     const body = await readBody(req);
     visible = Boolean(body.visible);
     sendJSON(res, 200, { visible });
+    return;
+  }
+
+  if (url.pathname === '/api/shutdown' && req.method === 'POST') {
+    if (!isLoopback(req)) {
+      sendJSON(res, 403, { error: 'Stop sharing from this computer.' });
+      return;
+    }
+    await readBody(req).catch(() => ({}));
+    sendJSON(res, 200, { ok: true, stopping: true });
+    setTimeout(() => shutdownServer(), 250);
     return;
   }
 
@@ -1011,6 +1057,18 @@ async function handleLocalApi(req, res, url) {
     };
     guests.set(guest.id, guest);
     sendJSON(res, 200, { id: guest.id, token: guest.token, hostName: me.name });
+    return;
+  }
+
+  if (url.pathname === '/api/guest/leave' && req.method === 'POST') {
+    const guest = guestFrom(req);
+    if (!guest) {
+      sendJSON(res, 401, { error: 'Rejoin this computer from the phone.' });
+      return;
+    }
+    guests.delete(guest.id);
+    closeSseClients(guest.id);
+    sendJSON(res, 200, { ok: true });
     return;
   }
 

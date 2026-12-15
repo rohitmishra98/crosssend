@@ -16,6 +16,13 @@
   <meta name="twitter:description" content="Send files from iPhone to Windows and between phones on the same Wi-Fi.">
   <link rel="canonical" href="https://crosssend.netlify.app/">
   <meta name="theme-color" content="#084e4a">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('crosssend-theme');
+      var theme = savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = theme;
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  </script>
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -37,6 +44,7 @@
     <a class="brand" href="#top">CrossSend</a>
     <div class="nav-links">
       <a class="nav-guide" href="#guide">How to use</a>
+      <button id="theme-toggle" class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">Dark</button>
       <a id="nav-download" href="#download">Download</a>
     </div>
   </header>
@@ -86,7 +94,7 @@
           <span class="step-num">1</span>
           <div>
             <h3>Install on the computer</h3>
-            <p><strong>Mac:</strong> open the DMG and drag CrossSend to Applications. First launch: System Settings → Privacy &amp; Security → Open Anyway.</p>
+            <p><strong>Mac:</strong> open the DMG and drag CrossSend to Applications. If macOS blocks the first launch, see <a href="#troubleshooting">Troubleshooting</a>.</p>
             <p><strong>Windows:</strong> unzip the folder, keep <code>public</code> next to <code>CrossSend.exe</code>, open it, and click <strong>Yes</strong> on the firewall prompt.</p>
           </div>
         </li>
@@ -134,15 +142,32 @@
           <dt>A size limit?</dt>
           <dd>No cloud cap. Disk space is the limit.</dd>
         </div>
-        <div>
-          <dt>Mac won't open it?</dt>
-          <dd>Open System Settings, Privacy &amp; Security, then Open Anyway. Or run <code>xattr -dr com.apple.quarantine /Applications/CrossSend.app</code>.</dd>
-        </div>
-        <div>
-          <dt>Phone can't connect?</dt>
-          <dd>Use the same Wi-Fi (not a Guest network). On Windows click Yes on the firewall prompt. If the link does not open, try the alternate address shown on the computer.</dd>
-        </div>
       </dl>
+    </section>
+
+    <section class="troubleshooting" id="troubleshooting">
+      <h2>Troubleshooting</h2>
+      <div class="ts-cards">
+        <details class="ts-card">
+          <summary>Mac won't open CrossSend</summary>
+          <ol>
+            <li>Open the DMG and drag CrossSend to <strong>Applications</strong>, then try launching it once. macOS may warn that the developer is unverified — this build is not notarized yet.</li>
+            <li>Open <strong>System Settings → Privacy &amp; Security</strong>.</li>
+            <li>Scroll to Security and tap <strong>Open Anyway</strong> for CrossSend, then confirm <strong>Open</strong>.</li>
+            <li>If there is no Open Anyway button, quit CrossSend and run this in Terminal instead: <code>xattr -dr com.apple.quarantine /Applications/CrossSend.app</code>, then open it from Applications.</li>
+          </ol>
+          <p class="fine">Full implementation notes: <a href="https://github.com/rohitmishra98/crosssend/blob/main/docs/troubleshooting.md">docs/troubleshooting.md</a> in the repo. Only an Apple Developer ID signature with notarization removes this warning for good.</p>
+        </details>
+        <details class="ts-card">
+          <summary>Phone can't connect</summary>
+          <ol>
+            <li>Use the same Wi-Fi as the computer — not a Guest network, and not mobile data.</li>
+            <li>On Windows, click <strong>Yes</strong> on the firewall prompt the first time (or allow CrossSend on a Private network).</li>
+            <li>If the scanned link does not open, type the alternate address shown under the QR code on the computer.</li>
+            <li>Close the phone tab and scan again; if the computer session ended, relaunch CrossSend there.</li>
+          </ol>
+        </details>
+      </div>
     </section>
 
     <section class="updates" id="updates">

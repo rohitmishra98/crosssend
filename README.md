@@ -25,6 +25,21 @@ Download buttons use real file links with the `download` attribute. The top-righ
 - Phone after scanning: one clear join screen (“How to connect”, name, **Send a file** / **Receive a
   file**). There is no redundant “Code scanned” step. After joining, a one-line tip stays visible.
 - The in-app Updates/Feedback buttons stay manual; the newsletter modal no longer auto-opens after 8s.
+- Landing `#troubleshooting`: collapsed troubleshooting cards (Mac won't open CrossSend, phone can't
+  connect) with numbered steps. The Mac warning is no longer a FAQ card; full implementation notes are in
+  [`docs/troubleshooting.md`](docs/troubleshooting.md), mirrored by the DMG Read Me.
+- Dark mode on landing and app: follows the OS (`prefers-color-scheme`) by default, with a toggle saved
+  per browser (`localStorage` key `crosssend-theme`). See the dark-mode notes in
+  [`docs/troubleshooting.md`](docs/troubleshooting.md).
+
+## Stop sharing and leaving a session
+
+- Host **Stop sharing** (two taps to confirm) calls loopback-only `POST /api/shutdown`: the server frees
+  its port, stops UDP/mDNS discovery, ends event streams, and exits. The host tab shows "Sharing
+  stopped" and tries to close itself (browsers only let a script close tabs it opened, so you may need
+  to close that tab manually).
+- Phone **Leave session** calls `POST /api/guest/leave`, which removes the phone from the host at once
+  and returns the phone to the join screen. Details: [`docs/troubleshooting.md`](docs/troubleshooting.md).
 
 ## Firebase analytics, funnel, and email list (free)
 
@@ -34,12 +49,15 @@ root `analytics-config.js` and `public/analytics-config.js` (same values). The G
 page_view or it double-counts). Firestore project is `crosssend-x`.
 
 Events:
-- Landing: `landing_ready`, `guide_view` (when the guide scrolls into view), `download_click`
+- Landing: `landing_ready`, `guide_view` (when the guide scrolls into view), `troubleshooting_view`,
+  `theme_change` (`theme`), `download_click`
   (`platform`, `source` hero/nav, `file_name`, `link_url`; sent with `transport_type: 'beacon'`).
 - App (in new builds): `app_open` (`role` host/guest), `guest_scan`, `guest_join` (`intent`,
-  `platform`), plus `newsletter_signup` and `feedback_submit`.
+  `platform`), `guest_leave`, `sharing_stopped`, `theme_change`, plus `newsletter_signup` and
+  `feedback_submit`.
 - Downloads: GitHub Releases API `download_count` is the source of truth for actual file downloads
-  (GA4 counts button clicks only, not completed file transfers).
+  (GA4 counts button clicks only, not completed file transfers). Visits/funnel: GA4 console
+  (measurement ID `G-WD2ZR8VRXF`). Full tracking map: [`docs/troubleshooting.md`](docs/troubleshooting.md).
 
 Email + feedback:
 - Landing “Get launch updates” form and the in-app Updates button write to Firestore
@@ -93,7 +111,8 @@ The app icon matches the landing favicon. Source: `assets/icon.svg`; generated: 
 
 **macOS first launch:** builds are ad-hoc signed, not notarized, so another Mac shows an
 "unverified developer" warning. Use System Settings → Privacy & Security → **Open Anyway**, or run
-`xattr -dr com.apple.quarantine /Applications/CrossSend.app`. To ship a warning-free build, sign with
+`xattr -dr com.apple.quarantine /Applications/CrossSend.app` — step-by-step notes, including why the
+warning appears, are in [`docs/troubleshooting.md`](docs/troubleshooting.md). To ship a warning-free build, sign with
 a Developer ID (`SIGN_IDENTITY=... NOTARY_PROFILE=... scripts/make-installers.sh`).
 
 **Windows Firewall:** the first run of `CrossSend.exe` raises a UAC prompt and adds an inbound
