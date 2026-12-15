@@ -75,16 +75,59 @@ function parsePinned(value) {
     });
 }
 
+function detectDefaultRouteIp() {
+  // UDP connect only performs a local route lookup; no packet is sent.
+  return new Promise((resolve) => {
+    let socket;
+    try {
+      socket = dgram.createSocket('udp4');
+    } catch {
+      resolve(null);
+      return;
+    }
+    let settled = false;
+    const finish = (value) => {
+      if (settled) return;
+      settled = true;
+      try { socket.close(); } catch {}
+      resolve(value);
+    };
+    socket.on('error', () => finish(null));
+    try {
+      socket.connect(80, '8.8.8.8', () => {
+        const address = socket.address()?.address;
+        finish(address && address !== '0.0.0.0' ? address : null);
+      });
+    } catch {
+      finish(null);
+    }
+  });
+}
+
+const defaultRouteIp = await detectDefaultRouteIp();
+
+// Adapters that are usually VPNs, containers, or VM bridges, not the Wi-Fi/Ethernet LAN.
+const VIRTUAL_IFACE = /(vethernet|hyper-v|wsl|virtualbox|vbox|vmware|docker|podman|tailscale|zerotier|wireguard|hamachi|utun|^tun\d|^tap|^bridge|loopback|bluetooth|awdl|llw|anpi|vnic)/i;
+
 function lanAddresses() {
   const found = [];
-  for (const list of Object.values(os.networkInterfaces())) {
+  for (const [iface, list] of Object.entries(os.networkInterfaces())) {
     for (const net of list || []) {
       const family = net.family === 'IPv4' || net.family === 4;
-      if (family && !net.internal) found.push(net);
+      if (!family || net.internal) continue;
+      if (net.address.startsWith('169.254.')) continue;
+      found.push({ ...net, iface });
     }
   }
-  found.sort((a, b) => rank(a.address) - rank(b.address));
+  found.sort((a, b) => ifaceScore(a) - ifaceScore(b));
   return found;
+}
+
+function ifaceScore(net) {
+  let score = rank(net.address);
+  if (defaultRouteIp && net.address === defaultRouteIp) score -= 100;
+  if (VIRTUAL_IFACE.test(net.iface || '')) score += 20;
+  return score;
 }
 
 function rank(ip) {
@@ -615,6 +658,8 @@ function serveStatic(req, res, urlPath) {
     '.js': 'text/javascript; charset=utf-8',
     '.css': 'text/css; charset=utf-8',
     '.svg': 'image/svg+xml',
+    '.png': 'image/png',
+    '.ico': 'image/x-icon',
   };
   fs.readFile(filePath, (error, data) => {
     if (error) {
@@ -728,6 +773,7 @@ async function handleLocalApi(req, res, url) {
       inboxDir,
       phoneUrl,
       addresses: link.addresses,
+      platform: process.platform,
       qr,
       freeBytes: freeBytes(),
     });
@@ -1330,11 +1376,58 @@ server.on('listening', () => {
   if (phone) console.log(`On a phone     http://${phone}:${httpPort}`);
   console.log(`Saves to       ${inboxDir}`);
   if (process.platform === 'win32') {
-    console.log('If a phone cannot open that address, allow Node.js on private networks in Windows Firewall.');
+    console.log('Windows Firewall: if a phone cannot open that address, allow CrossSend.exe when Windows asks,');
+    console.log('or run CrossSend.exe as administrator once so it can add the firewall rule itself.');
   }
   console.log('');
   openBrowser(`http://127.0.0.1:${httpPort}`);
+  if (process.platform === 'win32') ensureWindowsFirewall().catch(() => {});
 });
+
+// On Windows, an unsigned app binding to the LAN is blocked by Windows Firewall until allowed.
+// First run asks once (UAC) to add a program-scoped inbound rule for this exact CrossSend.exe.
+function ensureWindowsFirewall() {
+  if (process.env.FERRY_NO_FIREWALL === '1') return Promise.resolve();
+  const marker = path.join(dataDir, 'firewall-rule.txt');
+  const exe = process.execPath;
+  try {
+    if (fs.readFileSync(marker, 'utf8').trim() === exe) return Promise.resolve();
+  } catch {}
+  const quote = (value) => `'${String(value).replace(/'/g, "''")}'`;
+  const ps1 = path.join(dataDir, 'allow-firewall.ps1');
+  try {
+    fs.writeFileSync(ps1, [
+      "$ErrorActionPreference = 'Stop'",
+      "Get-NetFirewallRule -DisplayName 'CrossSend' -ErrorAction SilentlyContinue | Remove-NetFirewallRule -ErrorAction SilentlyContinue",
+      `New-NetFirewallRule -DisplayName 'CrossSend' -Direction Inbound -Program ${quote(exe)} -Action Allow -Profile Any -Enabled True | Out-Null`,
+    ].join('\r\n'));
+  } catch {
+    return Promise.resolve();
+  }
+  const inner = `Start-Process -FilePath powershell.exe -Verb RunAs -WindowStyle Hidden -Wait -PassThru -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-WindowStyle','Hidden','-File',${quote(ps1)} | ForEach-Object { exit $_.ExitCode }`;
+  return new Promise((resolve) => {
+    let child;
+    try {
+      child = spawn('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden', '-Command', inner], {
+        stdio: 'ignore',
+        windowsHide: true,
+      });
+    } catch {
+      resolve();
+      return;
+    }
+    child.on('error', () => resolve());
+    child.on('exit', (code) => {
+      if (code === 0) {
+        try { fs.writeFileSync(marker, exe); } catch {}
+        console.log('Windows Firewall: CrossSend is allowed on Wi-Fi and other networks.');
+      } else {
+        console.log('Windows Firewall: rule was not added. Phones can only join after CrossSend.exe is allowed.');
+      }
+      resolve();
+    });
+  });
+}
 
 function openBrowser(url) {
   if (process.env.FERRY_NO_OPEN === '1') return;

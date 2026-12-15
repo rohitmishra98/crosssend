@@ -43,8 +43,32 @@ async function boot() {
   mountEngagement(session.role);
 }
 
+function joinHelp(session) {
+  const others = (session.addresses || []).filter((url) => url !== session.phoneUrl);
+  const lines = [];
+  if (others.length) lines.push(`If the join link does not open, try: ${others.join(' or ')}`);
+  if (session.platform === 'win32') lines.push('Still blocked? Allow CrossSend in Windows Firewall and use a Private Wi-Fi network.');
+  return lines.join(' ');
+}
+
+function updateJoinPanel(session) {
+  const url = document.querySelector('#phone-url');
+  const qr = document.querySelector('#qr');
+  const help = document.querySelector('#net-help');
+  if (url) url.textContent = session.phoneUrl;
+  if (qr && session.qr) {
+    qr.src = session.qr;
+    qr.hidden = false;
+  }
+  if (help) {
+    help.textContent = joinHelp(session);
+    help.hidden = !help.textContent;
+  }
+}
+
 function startHost(session) {
   phoneUrl = session.phoneUrl;
+  const helpText = joinHelp(session);
   app.innerHTML = `
     <header class="top">
       <p class="mark">CrossSend</p>
@@ -64,6 +88,7 @@ function startHost(session) {
     <div id="code-panel" class="panel">
       ${session.qr ? `<img class="qr" id="qr" alt="" src="${session.qr}">` : '<img class="qr" id="qr" alt="" hidden>'}
       <code id="phone-url">${esc(session.phoneUrl)}</code>
+      <p id="net-help" class="quiet"${helpText ? '' : ' hidden'}>${esc(helpText)}</p>
     </div>
     <form id="add" class="add-row panel" hidden>
       <input id="address" type="text" placeholder="192.168.1.20" autocomplete="off" aria-label="Computer address">
@@ -169,13 +194,7 @@ async function pollHost() {
   if (state.phoneUrl && state.phoneUrl !== phoneUrl) {
     phoneUrl = state.phoneUrl;
     const session = await fetch('/api/session').then((item) => item.json());
-    const url = document.querySelector('#phone-url');
-    const qr = document.querySelector('#qr');
-    if (url) url.textContent = session.phoneUrl;
-    if (qr && session.qr) {
-      qr.src = session.qr;
-      qr.hidden = false;
-    }
+    updateJoinPanel(session);
   }
   renderPeers(state.peers);
   absorbHistory(state.recent);

@@ -15,8 +15,11 @@
   <meta name="twitter:title" content="CrossSend">
   <meta name="twitter:description" content="Send files from iPhone to Windows and between phones on the same Wi-Fi.">
   <link rel="canonical" href="https://crosssend.netlify.app/">
+  <meta name="theme-color" content="#084e4a">
   <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23084e4a'/%3E%3Cpath d='M8 16h16M18 10l6 6-6 6M14 22l-6-6 6-6' fill='none' stroke='%23f3f0e8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -108,6 +111,10 @@
         <div>
           <dt>A size limit?</dt>
           <dd>No cloud cap. Disk space is the limit.</dd>
+        </div>
+        <div>
+          <dt>Mac won't open it?</dt>
+          <dd>Open System Settings, Privacy &amp; Security, then Open Anyway. Or run <code>xattr -dr com.apple.quarantine /Applications/CrossSend.app</code>.</dd>
         </div>
       </dl>
     </section>

@@ -20,7 +20,7 @@ fi
 rm -rf "$STAGE"
 mkdir -p "$STAGE"
 
-for f in index.html style.css landing.js analytics.js analytics-config.js robots.txt sitemap.xml; do
+for f in index.html style.css landing.js analytics.js analytics-config.js robots.txt sitemap.xml favicon.svg favicon.ico apple-touch-icon.png; do
   if [ ! -f "$f" ]; then
     echo "Missing landing file: $f" >&2
     exit 1

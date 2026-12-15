@@ -52,7 +52,8 @@ rohitmishra9869@gmail.com). SSL is Netlify-managed; custom domain not configured
 domain is added, update the canonical link in `index.html`, `robots.txt`, and `sitemap.xml`.
 
 Live marketing files: root `index.html`, `style.css`, `landing.js`, `analytics.js`,
-`analytics-config.js`, `robots.txt`, `sitemap.xml`. Installers live in GitHub Releases, not the repo.
+`analytics-config.js`, `robots.txt`, `sitemap.xml`, `favicon.svg`, `favicon.ico`,
+`apple-touch-icon.png`. Installers live in GitHub Releases, not the repo.
 GitHub Pages (`https://rohitmishra98.github.io/crosssend/`, folder `/`) still exists as a fallback;
 Netlify is primary.
 
@@ -62,7 +63,7 @@ Netlify is primary.
 scripts/deploy-landing.sh          # stages landing files, then netlify deploy --prod
 ```
 
-The script copies only the seven landing files into `.netlify-stage/` (gitignored) and deploys that
+The script copies only the landing files into `.netlify-stage/` (gitignored) and deploys that
 directory, so `node_modules/`, `dist/`, `downloads/` (installer binaries), and `.cursor/` are never
 uploaded. Do **not** run `netlify deploy --dir=.` from the repo root.
 
@@ -105,6 +106,11 @@ Copy this whole folder (including `.cursor/skills/`). On the new machine: Node 2
 - Confirm the log says `CrossSend is ready`. A restart that races a kill gets `EADDRINUSE`. On macOS, `xargs` has no `-r`. Kill the listener, wait until `lsof` shows the port free, then start.
 - `npm test` needs permission to bind. Tests set `FERRY_HOME` and `FERRY_INBOX` under `.tmp-test`.
 - Installers: `scripts/make-installers.sh` (Bun at `~/.bun/bin/bun`). Mac DMG is Apple silicon only. Windows zip must keep `public/` next to `CrossSend.exe`. Outputs: `dist/CrossSend.dmg`, `dist/CrossSend-Windows.zip`, and copies in `downloads/`.
+- App icon source: `assets/icon.svg` (same teal/arrow mark as landing favicon) → `assets/AppIcon.icns` (macOS `CFBundleIconFile=AppIcon`), `assets/CrossSend.ico` (Windows exe + favicons), `assets/apple-touch-icon.png`; web copies in `public/favicon.*` and repo root. `scripts/make-installers.sh` cleans `dist/dmg-root` and old `Ferry*` artifacts — never leave a second app in the DMG.
+- Windows exe icon: Bun only accepts `--windows-icon` when compiling on Windows, so the release Windows zip is built by `.github/workflows/build-installers.yml` on `windows-latest` (also runs `npm test`, boots the compiled exe, checks `/api/session` + favicon, uploads artifact). Local mac cross-compile is a fallback without the embedded exe icon. Download the artifact (`gh run download`) into `dist/CrossSend-Windows.zip` before verifying/publishing.
+- macOS Gatekeeper: builds are ad-hoc signed unless `SIGN_IDENTITY` (+ optional `NOTARY_PROFILE`) is set, so other Macs warn on first launch. Testers use System Settings → Privacy & Security → Open Anyway, or `xattr -dr com.apple.quarantine /Applications/CrossSend.app`; DMG includes `Read Me First.txt` and landing FAQ has the same note. Only a Developer ID + notarization removes the warning.
+- Windows Firewall: server binds `0.0.0.0`; on first `win32` run it elevates once via PowerShell (`New-NetFirewallRule -DisplayName CrossSend -Program <exe> -Profile Any`) and stores `~/.ferry/firewall-rule.txt`; `FERRY_NO_FIREWALL=1` skips it. Join URL prefers the default-route adapter, ignores 169.254 and virtual adapters; host page lists alternate URLs and firewall hint. Windows zip ships `Read Me.txt`.
+- Verify: `npm test` (smoke + LAN join URL/QR/host-API/favicon checks), `npm run verify:installers` (DMG contents/icon/codesign/boot/join URL + zip layout/PE), Windows CI job, then redeploy landing if copy changed.
 - Rebuild installers only when the user asks. Static files are `Cache-Control: no-store`; phone UI changes need a tab close and a fresh scan. `server.mjs` changes need a restart.
 - Do not build an iOS IPA here. No Xcode. Do not wrap the computer page in a webview for the App Store.
 

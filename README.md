@@ -52,10 +52,44 @@ Windows Firewall may ask the first time. Allow the app on private networks, or t
 
 ## Installers
 
-- Mac, Apple silicon: `dist/CrossSend.dmg`
-- Windows: `dist/CrossSend-Windows.zip` (unzip and keep `public` next to `CrossSend.exe`)
+- Mac, Apple silicon: `dist/CrossSend.dmg` — build with `scripts/make-installers.sh` (Bun at
+  `~/.bun/bin/bun`). Contains one `CrossSend.app`, the app icon (`assets/AppIcon.icns`), an
+  Applications shortcut, and `Read Me First.txt`.
+- Windows: `dist/CrossSend-Windows.zip` — unzip and keep `public` next to `CrossSend.exe`. The
+  release zip is built by `.github/workflows/build-installers.yml` on a Windows runner so Bun embeds
+  `assets/CrossSend.ico` (Bun only accepts `--windows-icon` when compiling on Windows); the runner
+  also runs the smoke test and boots the compiled exe. Local `make-installers.sh` cross-compiles a
+  fallback zip with the default Bun icon for quick testing.
+
+The app icon matches the landing favicon. Source: `assets/icon.svg`; generated: `assets/AppIcon.icns`,
+`assets/CrossSend.ico`, `assets/apple-touch-icon.png`, copied to `public/favicon.*` and the repo root.
+
+**macOS first launch:** builds are ad-hoc signed, not notarized, so another Mac shows an
+"unverified developer" warning. Use System Settings → Privacy & Security → **Open Anyway**, or run
+`xattr -dr com.apple.quarantine /Applications/CrossSend.app`. To ship a warning-free build, sign with
+a Developer ID (`SIGN_IDENTITY=... NOTARY_PROFILE=... scripts/make-installers.sh`).
+
+**Windows Firewall:** the first run of `CrossSend.exe` raises a UAC prompt and adds an inbound
+firewall rule for `CrossSend.exe` (one time). If you decline, allow CrossSend.exe when Windows
+prompts, or run it as administrator once. Phones join the QR/link shown in the browser
+(`http://<lan-ip>:47832`); the server prefers the default-route Wi-Fi/Ethernet adapter and ignores
+169.254.x.x and virtual adapters when choosing the link.
 
 iOS and Android apps are not in this build. Phones join from the browser.
+
+## Verify a build
+
+1. `npm test` — two-server smoke test: discovery, accept/decline, computer↔computer, phone joins,
+   phone↔phone relay, one-card-per-phone, QR + LAN join URL reachable over the LAN interface, guest
+   cannot reach host APIs, favicon served.
+2. `scripts/make-installers.sh` then `npm run verify:installers` — checks the DMG (exactly one
+   `CrossSend.app`, no `Ferry.app`, icon + `Info.plist`, codesign, launches the bundled binary and
+   fetches the join URL) and the Windows zip (layout, no dev/secret files, PE exe).
+3. The GitHub Actions Windows job runs `npm test` on Windows, compiles the exe with the icon, boots
+   it, and checks `/api/session` returns host + QR + favicon before uploading the zip artifact.
+4. After publishing a release, `scripts/deploy-landing.sh` and check the landing FAQ/links on
+   https://crosssend.netlify.app. A final real-device pass (phone + Windows PC on the same Wi-Fi) is
+   still the only proof that a specific router/network allows client-to-client traffic.
 
 ## iPhone and Android
 

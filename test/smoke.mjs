@@ -1,5 +1,6 @@
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -62,11 +63,48 @@ function stop() {
   for (const child of children) child.kill('SIGTERM');
 }
 
+function lanIp() {
+  for (const list of Object.values(os.networkInterfaces())) {
+    for (const net of list || []) {
+      const family = net.family === 'IPv4' || net.family === 4;
+      if (family && !net.internal && !net.address.startsWith('169.254.')) return net.address;
+    }
+  }
+  return null;
+}
+
 try {
   const windows = start('Windows PC', 48732, 48733);
   const mac = start('Mac', 48733, 48732);
   await until('windows hello', async () => (await json(`http://127.0.0.1:${windows.port}/v1/hello`)).response.ok);
   await until('mac hello', async () => (await json(`http://127.0.0.1:${mac.port}/v1/hello`)).response.ok);
+
+  // Network checks: the join URL must be a real LAN address, reachable from other devices.
+  const lan = lanIp();
+  if (lan) {
+    const lanSession = await json(`http://${lan}:${mac.port}/api/session`);
+    if (!lanSession.response.ok || lanSession.body.role !== 'guest') {
+      throw new Error(`LAN join URL not reachable at http://${lan}:${mac.port}`);
+    }
+    const lanPage = await fetch(`http://${lan}:${mac.port}/`);
+    if (!lanPage.ok || !(await lanPage.text()).includes('<title>CrossSend</title>')) {
+      throw new Error('LAN join page did not load');
+    }
+    const lanState = await json(`http://${lan}:${mac.port}/api/state`);
+    if (lanState.response.status !== 403) throw new Error('LAN guests should not reach host state API');
+    const hostSession = (await json(`http://127.0.0.1:${mac.port}/api/session`)).body;
+    if (!hostSession.qr) throw new Error('host session is missing the join QR code');
+    if (!hostSession.phoneUrl || hostSession.phoneUrl.includes('127.0.0.1')) {
+      throw new Error(`phone URL should use a LAN address, got ${hostSession.phoneUrl}`);
+    }
+    const joinPage = await fetch(hostSession.phoneUrl);
+    if (!joinPage.ok) throw new Error(`phone URL did not open: ${hostSession.phoneUrl}`);
+    const icon = await fetch(`http://127.0.0.1:${mac.port}/favicon.svg`);
+    if (!icon.ok) throw new Error('app favicon was not served');
+    console.log(`LAN join check passed: http://${lan}:${mac.port}`);
+  } else {
+    console.log('No LAN interface detected; skipped LAN URL checks.');
+  }
 
   const macHello = (await json(`http://127.0.0.1:${mac.port}/v1/hello`)).body;
   const seen = await until('peer list', async () => {
@@ -219,7 +257,7 @@ try {
   const hidden = await json(`http://127.0.0.1:${windows.port}/v1/hello`);
   if (!hidden.response.ok || hidden.body.name !== 'Windows PC') throw new Error('hello failed');
 
-  console.log('Ferry smoke test passed');
+  console.log('CrossSend smoke test passed');
 } catch (error) {
   console.error(error);
   for (const child of children) console.error(child.logs());
