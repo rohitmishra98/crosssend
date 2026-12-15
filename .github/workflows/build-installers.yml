@@ -34,6 +34,8 @@ jobs:
             --outfile dist/win/CrossSend.exe
           ls -l dist/win/CrossSend.exe
           od -An -tx1 -N16 dist/win/CrossSend.exe
+          SIZE=$(stat -c%s dist/win/CrossSend.exe)
+          if [ "$SIZE" -gt 500000000 ]; then echo "CrossSend.exe unexpectedly large: $SIZE bytes"; exit 1; fi
       - name: Assemble CrossSend-Windows folder
         shell: bash
         run: |
