@@ -32,6 +32,27 @@ jobs:
             --windows-icon assets/CrossSend.ico \
             --windows-title CrossSend \
             --outfile dist/win/CrossSend.exe
+          ls -l dist/win/CrossSend.exe
+          od -An -tx1 -N16 dist/win/CrossSend.exe
+      - name: Assemble CrossSend-Windows folder
+        shell: bash
+        run: |
+          rm -rf dist/CrossSend-Windows
+          mkdir -p dist/CrossSend-Windows
+          cp dist/win/CrossSend.exe dist/CrossSend-Windows/CrossSend.exe
+          cp -R public dist/CrossSend-Windows/public
+          cp scripts/ReadMe-Windows.txt "dist/CrossSend-Windows/Read Me.txt"
+          rm -f dist/CrossSend-Windows.zip
+      - name: Zip
+        shell: pwsh
+        run: tar.exe -a -c -f dist\CrossSend-Windows.zip -C dist CrossSend-Windows
+      - name: Inspect exe header
+        shell: pwsh
+        run: |
+          $f = Get-Item 'dist\CrossSend-Windows\CrossSend.exe'
+          Write-Host "size=$($f.Length) path=$($f.FullName)"
+          $hex = ([System.IO.File]::ReadAllBytes($f.FullName)[0..63] | ForEach-Object { $_.ToString('X2') }) -join ' '
+          Write-Host "head=$hex"
       - name: Verify compiled exe boots and serves the join session
         shell: pwsh
         run: |
@@ -42,7 +63,7 @@ jobs:
           $env:FERRY_NO_FIREWALL = '1'
           $out = Join-Path $env:RUNNER_TEMP 'crosssend-out.log'
           $err = Join-Path $env:RUNNER_TEMP 'crosssend-err.log'
-          $p = Start-Process -FilePath 'dist\win\CrossSend.exe' -PassThru -WindowStyle Hidden -RedirectStandardOutput $out -RedirectStandardError $err
+          $p = Start-Process -FilePath 'dist\CrossSend-Windows\CrossSend.exe' -PassThru -WindowStyle Hidden -RedirectStandardOutput $out -RedirectStandardError $err
           try {
             $ok = $false
             for ($i = 0; $i -lt 40; $i++) {
@@ -64,19 +85,8 @@ jobs:
           } finally {
             if ($p -and -not $p.HasExited) { Stop-Process -Id $p.Id -Force }
           }
-      - name: Assemble CrossSend-Windows folder
-        shell: bash
-        run: |
-          rm -rf dist/CrossSend-Windows
-          mkdir -p dist/CrossSend-Windows
-          cp dist/win/CrossSend.exe dist/CrossSend-Windows/CrossSend.exe
-          cp -R public dist/CrossSend-Windows/public
-          cp scripts/ReadMe-Windows.txt "dist/CrossSend-Windows/Read Me.txt"
-          rm -f dist/CrossSend-Windows.zip
-      - name: Zip
-        shell: pwsh
-        run: tar.exe -a -c -f dist\CrossSend-Windows.zip -C dist CrossSend-Windows
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: CrossSend-Windows
           path: dist/CrossSend-Windows.zip
