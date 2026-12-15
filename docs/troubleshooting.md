@@ -8,9 +8,12 @@ launch" note in `README.md`. This file is the full version.
 ## Mac won't open CrossSend
 
 The Mac build is ad-hoc signed (no Apple Developer ID in the build keychain),
-so Gatekeeper shows an "unverified developer" / damaged-app style warning on
-first launch on another Mac, and the downloaded app carries the
-`com.apple.quarantine` attribute.
+so Gatekeeper shows an “Apple could not verify “CrossSend” is free of malware
+that may harm your Mac or compromise your privacy” (older macOS: “unverified
+developer” / damaged-app style) warning on first launch of a downloaded copy,
+and the downloaded DMG/app carries the `com.apple.quarantine` attribute. This
+is the expected result for any ad-hoc-signed, non-notarized build — rebuilding
+does not remove it; only a Developer ID signature plus notarization does.
 
 Steps, in order:
 

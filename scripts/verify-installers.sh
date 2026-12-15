@@ -59,6 +59,13 @@ else
   else
     fail "Info.plist bundle name or executable mismatch"
   fi
+  PKG_VERSION="$(python3 -c "import json; print(json.load(open('$ROOT/package.json'))['version'])")"
+  BUNDLE_VERSION="$(plutil -extract CFBundleShortVersionString raw "$APP/Contents/Info.plist" 2>/dev/null || true)"
+  if [ "$BUNDLE_VERSION" = "$PKG_VERSION" ]; then
+    pass "bundle version $BUNDLE_VERSION matches package.json"
+  else
+    fail "bundle version '$BUNDLE_VERSION' != package.json '$PKG_VERSION' (bump scripts/Info.plist too)"
+  fi
   if codesign --verify --deep --strict "$APP" >/dev/null 2>&1; then
     SIG="$(codesign -dv "$APP" 2>&1 | grep -m1 'Signature=' || true)"
     case "$SIG" in

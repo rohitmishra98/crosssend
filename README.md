@@ -109,8 +109,10 @@ Windows Firewall may ask the first time. Allow the app on private networks, or t
 The app icon matches the landing favicon. Source: `assets/icon.svg`; generated: `assets/AppIcon.icns`,
 `assets/CrossSend.ico`, `assets/apple-touch-icon.png`, copied to `public/favicon.*` and the repo root.
 
-**macOS first launch:** builds are ad-hoc signed, not notarized, so another Mac shows an
-"unverified developer" warning. Use System Settings → Privacy & Security → **Open Anyway**, or run
+**macOS first launch:** builds are ad-hoc signed, not notarized, so a downloaded copy shows
+Apple's "could not verify CrossSend is free of malware" Gatekeeper warning (older macOS:
+"unverified developer"). Try opening it once, then use System Settings → Privacy & Security →
+**Open Anyway**, or run
 `xattr -dr com.apple.quarantine /Applications/CrossSend.app` — step-by-step notes, including why the
 warning appears, are in [`docs/troubleshooting.md`](docs/troubleshooting.md). To ship a warning-free build, sign with
 a Developer ID (`SIGN_IDENTITY=... NOTARY_PROFILE=... scripts/make-installers.sh`).
