@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mac to Windows File Transfer Over Wi-Fi (No USB Drive)</title>
+  <meta name="description" content="Send files from a Mac to a Windows PC and back on the same Wi-Fi. No USB stick, no cloud upload, no account — free with CrossSend. Apple silicon Mac required.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="author" content="Rohit Mishra">
+  <meta name="theme-color" content="#084e4a">
+  <link rel="canonical" href="https://crosssend.netlify.app/guides/mac-to-windows/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CrossSend">
+  <meta property="og:title" content="Mac to Windows File Transfer Over Wi-Fi (No USB Drive)">
+  <meta property="og:description" content="Send files from a Mac to a Windows PC and back on the same Wi-Fi. No USB stick, no cloud upload, no account — free with CrossSend. Apple silicon Mac required.">
+  <meta property="og:url" content="https://crosssend.netlify.app/guides/mac-to-windows/">
+  <meta property="og:image" content="https://crosssend.netlify.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CrossSend — send files from iPhone to Windows, Android and Mac on the same Wi-Fi">
+  <meta property="og:locale" content="en_IN">
+  <meta property="article:modified_time" content="2026-12-18">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mac to Windows File Transfer Over Wi-Fi (No USB Drive)">
+  <meta name="twitter:description" content="Send files from a Mac to a Windows PC and back on the same Wi-Fi. No USB stick, no cloud upload, no account — free with CrossSend. Apple silicon Mac required.">
+  <meta name="twitter:image" content="https://crosssend.netlify.app/og.png">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('crosssend-theme');
+      var theme = savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = theme;
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  </script>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://crosssend.netlify.app/#organization",
+      "name": "Fynlo Labs",
+      "url": "https://crosssend.netlify.app/about/",
+      "founder": {
+        "@id": "https://crosssend.netlify.app/#rohit"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://crosssend.netlify.app/#rohit",
+      "name": "Rohit Mishra",
+      "url": "https://github.com/rohitmishra98",
+      "worksFor": {
+        "@id": "https://crosssend.netlify.app/#organization"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://crosssend.netlify.app/#website",
+      "name": "CrossSend",
+      "url": "https://crosssend.netlify.app/",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://crosssend.netlify.app/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://crosssend.netlify.app/guides/mac-to-windows/#webpage",
+      "url": "https://crosssend.netlify.app/guides/mac-to-windows/",
+      "name": "How to transfer files between Mac and Windows over Wi-Fi",
+      "description": "Send files from a Mac to a Windows PC and back on the same Wi-Fi. No USB stick, no cloud upload, no account — free with CrossSend. Apple silicon Mac required.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://crosssend.netlify.app/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://crosssend.netlify.app/guides/mac-to-windows/#breadcrumb"
+      },
+      "dateModified": "2026-12-18",
+      "publisher": {
+        "@id": "https://crosssend.netlify.app/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://crosssend.netlify.app/guides/mac-to-windows/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://crosssend.netlify.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://crosssend.netlify.app/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Mac ↔ Windows",
+          "item": "https://crosssend.netlify.app/guides/mac-to-windows/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://crosssend.netlify.app/guides/mac-to-windows/#article",
+      "headline": "How to transfer files between Mac and Windows over Wi-Fi",
+      "description": "Send files from a Mac to a Windows PC and back on the same Wi-Fi. No USB stick, no cloud upload, no account — free with CrossSend. Apple silicon Mac required.",
+      "image": "https://crosssend.netlify.app/og.png",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "author": {
+        "@id": "https://crosssend.netlify.app/#rohit"
+      },
+      "publisher": {
+        "@id": "https://crosssend.netlify.app/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://crosssend.netlify.app/guides/mac-to-windows/#webpage"
+      },
+      "about": {
+        "@id": "https://crosssend.netlify.app/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://crosssend.netlify.app/guides/mac-to-windows/#howto",
+      "name": "How to transfer files between Mac and Windows with CrossSend",
+      "description": "Install CrossSend on one computer — Mac or Windows — and start a session. On the other computer, open the QR link in its browser on the same Wi-Fi, pick Send a file, choose the other computer, and tap Accept. No USB drive, cloud storage, or account is needed.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Install CrossSend on one computer",
+          "text": "Mac: open the DMG and drag CrossSend to Applications (Apple silicon only). Windows: unzip, keep public next to CrossSend.exe, and click Yes on the firewall prompt. If macOS blocks the first launch, use the Open Anyway steps in troubleshooting."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Start a session",
+          "text": "Launch CrossSend on the host computer. It opens a join page with a QR code and a local link such as http://192.168.x.x:47832."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Join from the second computer",
+          "text": "On the other Mac or Windows PC, connect to the same Wi-Fi, open a browser, and type the link shown under the QR code. A phone camera can scan the QR, but a computer usually types the link."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Send and accept",
+          "text": "Choose Send a file in the browser, pick the file, then click Accept on the receiving computer. Files accepted by the host go to Downloads/CrossSend; a guest computer saves to its browser download folder."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://crosssend.netlify.app/guides/mac-to-windows/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do both computers need CrossSend?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Only the host computer installs CrossSend. The second computer joins the session from its browser using the local link shown on the host."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I send files from Mac to Windows without internet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Both computers need to be on the same Wi-Fi network, but that network does not need internet access."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does CrossSend work on Intel Macs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The current Mac build is for Apple silicon only. On Intel Macs, use a Windows PC as the host and join from the Mac browser instead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where are the files saved?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Files accepted by the host are saved to Downloads/CrossSend on the host. A guest computer saves to its browser download folder."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does AirDrop work with Windows?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. AirDrop is limited to Apple devices. CrossSend, a USB drive, or cloud storage are the practical ways to move files between Mac and Windows."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a file size limit between Mac and Windows?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CrossSend does not impose a size cap. Free disk space on the destination and transfer time over Wi-Fi are the practical limits."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="page-body">
+  <header class="nav">
+  <a class="brand" href="../../">CrossSend</a>
+  <div class="nav-links">
+    <a class="nav-guide" href="../../guides/">Guides</a>
+    <a class="nav-guide" href="../../#guide">How to use</a>
+    <button id="theme-toggle" class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">Dark</button>
+    <a id="nav-download" class="nav-download" href="../../#download">Download</a>
+  </div>
+</header>
+  <main class="page">
+    <div class="page-inner">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="../../">Home</a></li>
+    <li><a href="../../guides/">Guides</a></li>
+    <li><span aria-current="page">Mac ↔ Windows</span></li>
+  </ol>
+</nav>
+      <article>
+        <header class="page-header">
+          <h1>How to transfer files between Mac and Windows over Wi-Fi</h1>
+          <p class="meta">By <a href="../../about/">Rohit Mishra</a>, Fynlo Labs · Updated <time datetime="2026-12-18">18 December 2026</time> · 4 min read</p>
+        </header>
+        <div class="answer">
+          <p><strong>Quick answer:</strong> Install CrossSend on one computer — Mac or Windows — and start a session. On the other computer, open the QR link in its browser on the same Wi-Fi, pick Send a file, choose the other computer, and tap Accept. No USB drive, cloud storage, or account is needed.</p>
+        </div>
+        
+<section class="howto" aria-labelledby="howto-title">
+  <h2 id="howto-title">Mac to Windows in 4 steps</h2>
+  <ol class="steps">
+    <li>
+      <span class="step-num" aria-hidden="true">1</span>
+      <div>
+        <h3>Install CrossSend on one computer</h3>
+        <p>Mac: open the DMG and drag CrossSend to Applications (Apple silicon only). Windows: unzip, keep public next to CrossSend.exe, and click Yes on the firewall prompt. If macOS blocks the first launch, use the Open Anyway steps in troubleshooting.</p>
+      </div>
+    </li>
+    <li>
+      <span class="step-num" aria-hidden="true">2</span>
+      <div>
+        <h3>Start a session</h3>
+        <p>Launch CrossSend on the host computer. It opens a join page with a QR code and a local link such as http://192.168.x.x:47832.</p>
+      </div>
+    </li>
+    <li>
+      <span class="step-num" aria-hidden="true">3</span>
+      <div>
+        <h3>Join from the second computer</h3>
+        <p>On the other Mac or Windows PC, connect to the same Wi-Fi, open a browser, and type the link shown under the QR code. A phone camera can scan the QR, but a computer usually types the link.</p>
+      </div>
+    </li>
+    <li>
+      <span class="step-num" aria-hidden="true">4</span>
+      <div>
+        <h3>Send and accept</h3>
+        <p>Choose Send a file in the browser, pick the file, then click Accept on the receiving computer. Files accepted by the host go to Downloads/CrossSend; a guest computer saves to its browser download folder.</p>
+      </div>
+    </li>
+  </ol>
+</section>
+        <div class="guide-body">
+
+<h2>What you need</h2>
+<ul>
+  <li>A Mac (Apple silicon for the host role) and a Windows PC on the <strong>same Wi-Fi network</strong>, or two computers in any Mac/Windows combination.</li>
+  <li>CrossSend on one computer; a browser on the other.</li>
+  <li>Free disk space on whichever computer receives the files.</li>
+</ul>
+
+<h2>Host or guest? Where files are saved</h2>
+<p>The computer that runs CrossSend is the <strong>host</strong>. Files it accepts go to its <code>Downloads/CrossSend</code> folder (<code>~/Downloads/CrossSend</code> on Mac). The other computer joins as a <strong>guest</strong> in its browser and saves files to the browser's download folder — check the browser's downloads list if you do not see the file in Downloads. Any device in the session can send to any other, so Mac to Windows and Windows to Mac both work.</p>
+
+<h2>Mac to Windows vs Windows to Mac</h2>
+<ol>
+  <li><strong>Mac to Windows:</strong> on the Mac choose the Windows computer and pick the file; on Windows click <strong>Accept</strong> in the browser. The file lands in the browser's Downloads folder.</li>
+  <li><strong>Windows to Mac:</strong> send from the Windows browser to the Mac; on the Mac click <strong>Accept</strong> and the file is saved to <code>~/Downloads/CrossSend</code>.</li>
+</ol>
+<p>If one computer has much more free space, make that one the host.</p>
+
+<h2>Why not a USB drive, AirDrop, or cloud storage?</h2>
+<p>A USB stick works, but you copy the files twice and need the right cable or adapter. AirDrop is Apple-only, so it cannot talk to Windows. Cloud drives need an internet connection and upload your files before the other computer can download them. CrossSend moves files directly across the Wi-Fi network you already have, with no account and no cloud upload.</p>
+
+<h2>How it works and what it does not do</h2>
+<ul>
+  <li><strong>Apple silicon only for the Mac host.</strong> The current Mac build does not run on Intel Macs. A Windows PC can host while a Mac joins as a guest.</li>
+  <li><strong>Mac first launch:</strong> the build is ad-hoc signed, not notarized yet. Follow the Open Anyway steps in <a href="../../#troubleshooting">troubleshooting</a>.</li>
+  <li><strong>Same Wi-Fi only.</strong> It does not relay over the internet, so it will not work between computers in different locations.</li>
+  <li><strong>Plain HTTP on the LAN.</strong> Not end-to-end encrypted; use a network you trust.</li>
+  <li><strong>No size cap</strong> from CrossSend — free disk space and Wi-Fi speed are the limits.</li>
+</ul>
+        </div>
+        
+        
+<section class="guide-faq" id="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">Frequently asked questions</h2>
+  <dl>
+    <div>
+      <dt>Do both computers need CrossSend?</dt>
+      <dd>No. Only the host computer installs CrossSend. The second computer joins the session from its browser using the local link shown on the host.</dd>
+    </div>
+    <div>
+      <dt>Can I send files from Mac to Windows without internet?</dt>
+      <dd>Yes. Both computers need to be on the same Wi-Fi network, but that network does not need internet access.</dd>
+    </div>
+    <div>
+      <dt>Does CrossSend work on Intel Macs?</dt>
+      <dd>The current Mac build is for Apple silicon only. On Intel Macs, use a Windows PC as the host and join from the Mac browser instead.</dd>
+    </div>
+    <div>
+      <dt>Where are the files saved?</dt>
+      <dd>Files accepted by the host are saved to Downloads/CrossSend on the host. A guest computer saves to its browser download folder.</dd>
+    </div>
+    <div>
+      <dt>Does AirDrop work with Windows?</dt>
+      <dd>No. AirDrop is limited to Apple devices. CrossSend, a USB drive, or cloud storage are the practical ways to move files between Mac and Windows.</dd>
+    </div>
+    <div>
+      <dt>Is there a file size limit between Mac and Windows?</dt>
+      <dd>CrossSend does not impose a size cap. Free disk space on the destination and transfer time over Wi-Fi are the practical limits.</dd>
+    </div>
+  </dl>
+</section>
+        
+<section class="cta" id="download" aria-labelledby="cta-title">
+  <h2 id="cta-title">Send files on your own Wi-Fi</h2>
+  <p>Free for Mac (Apple silicon) and Windows. Phones and other computers join from the browser — no phone app needed today.</p>
+  <div class="platforms">
+    <a class="btn solid" data-download="mac" data-source="guide" href="https://github.com/rohitmishra98/crosssend/releases/latest/download/CrossSend.dmg" download="CrossSend.dmg">Mac</a>
+    <a class="btn solid" data-download="windows" data-source="guide" href="https://github.com/rohitmishra98/crosssend/releases/latest/download/CrossSend-Windows.zip" download="CrossSend-Windows.zip">Windows</a>
+  </div>
+  <p class="fine">Same Wi-Fi required · No account · No cloud upload · No size cap</p>
+</section>
+        
+<nav class="related" aria-label="Related pages">
+  <h2>Related guides</h2>
+  <ul class="related-links">
+    <li><a href="../../guides/mac-to-android/">Mac to Android over Wi-Fi</a></li>
+    <li><a href="../../guides/iphone-to-windows/">iPhone to Windows over Wi-Fi</a></li>
+    <li><a href="../../guides/android-to-windows/">Android to Windows over Wi-Fi</a></li>
+    <li><a href="../../guides/airdrop-for-windows/">AirDrop for Windows: the practical options</a></li>
+  </ul>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer>
+  <nav class="footer-links" aria-label="Guides and site">
+    <a href="../../guides/">Guides</a>
+    <a href="../../guides/iphone-to-windows/">iPhone → Windows</a>
+    <a href="../../guides/mac-to-android/">Mac → Android</a>
+    <a href="../../guides/iphone-and-android/">Android ↔ iPhone</a>
+    <a href="../../guides/airdrop-for-windows/">AirDrop for Windows</a>
+    <a href="../../alternatives/">Compare</a>
+    <a href="../../about/">About</a>
+    <a href="../../privacy/">Privacy</a>
+  </nav>
+  <p class="credit">Made with ❤️🚀 in India</p>
+  <p class="by">A Product by Fynlo Labs - Rohit Mishra</p>
+</footer>
+  <script type="module" src="../../guide.js"></script>
+</body>
+</html>

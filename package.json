@@ -10,6 +10,8 @@
   "scripts": {
     "start": "node server.mjs",
     "test": "node test/smoke.mjs",
+    "build:seo": "node scripts/build-pages.mjs",
+    "verify:seo": "node scripts/verify-seo.mjs",
     "analytics": "node scripts/analytics-report.mjs",
     "verify:installers": "bash scripts/verify-installers.sh"
   },

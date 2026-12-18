@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Android to iPhone File Transfer Over Wi-Fi (Both Ways, No App)</title>
+  <meta name="description" content="Move photos and files between Android and iPhone on the same Wi-Fi — both ways, no mobile data, no cloud upload, no app on either phone. Free guide.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="author" content="Rohit Mishra">
+  <meta name="theme-color" content="#084e4a">
+  <link rel="canonical" href="https://crosssend.netlify.app/guides/iphone-and-android/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CrossSend">
+  <meta property="og:title" content="Android to iPhone File Transfer Over Wi-Fi (Both Ways, No App)">
+  <meta property="og:description" content="Move photos and files between Android and iPhone on the same Wi-Fi — both ways, no mobile data, no cloud upload, no app on either phone. Free guide.">
+  <meta property="og:url" content="https://crosssend.netlify.app/guides/iphone-and-android/">
+  <meta property="og:image" content="https://crosssend.netlify.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CrossSend — send files from iPhone to Windows, Android and Mac on the same Wi-Fi">
+  <meta property="og:locale" content="en_IN">
+  <meta property="article:modified_time" content="2026-12-18">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Android to iPhone File Transfer Over Wi-Fi (Both Ways, No App)">
+  <meta name="twitter:description" content="Move photos and files between Android and iPhone on the same Wi-Fi — both ways, no mobile data, no cloud upload, no app on either phone. Free guide.">
+  <meta name="twitter:image" content="https://crosssend.netlify.app/og.png">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('crosssend-theme');
+      var theme = savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = theme;
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  </script>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://crosssend.netlify.app/#organization",
+      "name": "Fynlo Labs",
+      "url": "https://crosssend.netlify.app/about/",
+      "founder": {
+        "@id": "https://crosssend.netlify.app/#rohit"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://crosssend.netlify.app/#rohit",
+      "name": "Rohit Mishra",
+      "url": "https://github.com/rohitmishra98",
+      "worksFor": {
+        "@id": "https://crosssend.netlify.app/#organization"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://crosssend.netlify.app/#website",
+      "name": "CrossSend",
+      "url": "https://crosssend.netlify.app/",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://crosssend.netlify.app/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://crosssend.netlify.app/guides/iphone-and-android/#webpage",
+      "url": "https://crosssend.netlify.app/guides/iphone-and-android/",
+      "name": "How to transfer files between Android and iPhone",
+      "description": "Move photos and files between Android and iPhone on the same Wi-Fi — both ways, no mobile data, no cloud upload, no app on either phone. Free guide.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://crosssend.netlify.app/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://crosssend.netlify.app/guides/iphone-and-android/#breadcrumb"
+      },
+      "dateModified": "2026-12-18",
+      "publisher": {
+        "@id": "https://crosssend.netlify.app/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://crosssend.netlify.app/guides/iphone-and-android/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://crosssend.netlify.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://crosssend.netlify.app/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Android ↔ iPhone",
+          "item": "https://crosssend.netlify.app/guides/iphone-and-android/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://crosssend.netlify.app/guides/iphone-and-android/#article",
+      "headline": "How to transfer files between Android and iPhone",
+      "description": "Move photos and files between Android and iPhone on the same Wi-Fi — both ways, no mobile data, no cloud upload, no app on either phone. Free guide.",
+      "image": "https://crosssend.netlify.app/og.png",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "author": {
+        "@id": "https://crosssend.netlify.app/#rohit"
+      },
+      "publisher": {
+        "@id": "https://crosssend.netlify.app/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://crosssend.netlify.app/guides/iphone-and-android/#webpage"
+      },
+      "about": {
+        "@id": "https://crosssend.netlify.app/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://crosssend.netlify.app/guides/iphone-and-android/#howto",
+      "name": "How to transfer files between Android and iPhone with CrossSend",
+      "description": "Run CrossSend on a Mac or Windows computer that is on the same Wi-Fi as both phones. Join the session from both phones in their browsers, then send from Android to iPhone — or iPhone to Android — with no app on either phone and no cloud upload.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Run CrossSend on a computer",
+          "text": "Install and open CrossSend on a Mac (Apple silicon) or Windows PC connected to the same Wi-Fi as both phones."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Start a session",
+          "text": "CrossSend shows a QR code and a local join link on the computer."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Join both phones",
+          "text": "On the iPhone, scan the QR code with the Camera app or open the link in Safari. On Android, scan with the camera or open the link in Chrome. Give each phone a name."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Send and accept",
+          "text": "On the sending phone tap Send a file, tap the other phone, and pick a file. Tap Accept on the receiving phone, then Save for each file that arrives. To go the other way, repeat from the other phone."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://crosssend.netlify.app/guides/iphone-and-android/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I transfer files from Android to iPhone without internet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Both phones and the computer need to share a Wi-Fi network, but that network does not need internet access. Nothing is uploaded to the cloud."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need an app on Android or iPhone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Both phones join from their browsers. CrossSend only installs on the computer that hosts the session."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will CrossSend move everything to my new iPhone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. CrossSend moves files only. For contacts, messages, apps and settings, use Apple's Move to iOS app during iPhone setup instead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a file size limit between Android and iPhone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CrossSend does not impose a size cap. Practical limits are free space on the receiving phone and how long the Wi-Fi transfer takes. Keep both tabs open for large files."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are phone-to-phone files stored on the computer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Phone-to-phone transfers are relayed through the host computer to the receiving phone and are not kept there."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I send from iPhone to Android too?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Either phone can send to the other. The receiving phone taps Accept and then Save for each file."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="page-body">
+  <header class="nav">
+  <a class="brand" href="../../">CrossSend</a>
+  <div class="nav-links">
+    <a class="nav-guide" href="../../guides/">Guides</a>
+    <a class="nav-guide" href="../../#guide">How to use</a>
+    <button id="theme-toggle" class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">Dark</button>
+    <a id="nav-download" class="nav-download" href="../../#download">Download</a>
+  </div>
+</header>
+  <main class="page">
+    <div class="page-inner">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="../../">Home</a></li>
+    <li><a href="../../guides/">Guides</a></li>
+    <li><span aria-current="page">Android ↔ iPhone</span></li>
+  </ol>
+</nav>
+      <article>
+        <header class="page-header">
+          <h1>How to transfer files between Android and iPhone</h1>
+          <p class="meta">By <a href="../../about/">Rohit Mishra</a>, Fynlo Labs · Updated <time datetime="2026-12-18">18 December 2026</time> · 4 min read</p>
+        </header>
+        <div class="answer">
+          <p><strong>Quick answer:</strong> Run CrossSend on a Mac or Windows computer that is on the same Wi-Fi as both phones. Join the session from both phones in their browsers, then send from Android to iPhone — or iPhone to Android — with no app on either phone and no cloud upload.</p>
+        </div>
+        
+<section class="howto" aria-labelledby="howto-title">
+  <h2 id="howto-title">Android to iPhone (and back) in 4 steps</h2>
+  <ol class="steps">
+    <li>
+      <span class="step-num" aria-hidden="true">1</span>
+      <div>
+        <h3>Run CrossSend on a computer</h3>
+        <p>Install and open CrossSend on a Mac (Apple silicon) or Windows PC connected to the same Wi-Fi as both phones.</p>
+      </div>
+    </li>
+    <li>
+      <span class="step-num" aria-hidden="true">2</span>
+      <div>
+        <h3>Start a session</h3>
+        <p>CrossSend shows a QR code and a local join link on the computer.</p>
+      </div>
+    </li>
+    <li>
+      <span class="step-num" aria-hidden="true">3</span>
+      <div>
+        <h3>Join both phones</h3>
+        <p>On the iPhone, scan the QR code with the Camera app or open the link in Safari. On Android, scan with the camera or open the link in Chrome. Give each phone a name.</p>
+      </div>
+    </li>
+    <li>
+      <span class="step-num" aria-hidden="true">4</span>
+      <div>
+        <h3>Send and accept</h3>
+        <p>On the sending phone tap Send a file, tap the other phone, and pick a file. Tap Accept on the receiving phone, then Save for each file that arrives. To go the other way, repeat from the other phone.</p>
+      </div>
+    </li>
+  </ol>
+</section>
+        <div class="guide-body">
+
+<h2>What you need</h2>
+<ul>
+  <li>An Android phone, an iPhone, and a Mac or Windows computer, all on the <strong>same Wi-Fi</strong>.</li>
+  <li>CrossSend on the computer only. Neither phone needs an app.</li>
+  <li>Enough free space on the receiving phone (and a little patience for large videos over Wi-Fi).</li>
+</ul>
+
+<h2>Transferring files vs moving to a new phone</h2>
+<p>These are two different jobs. If you are setting up a new iPhone and want contacts, messages, apps, settings, or WhatsApp chats moved, use Apple's <a href="https://support.apple.com/en-us/118670" rel="noopener">Move to iOS</a> during iPhone setup or your Android maker's phone-clone tool. CrossSend moves <strong>files</strong> — photos, videos, PDFs, documents — not app data or phone settings.</p>
+<p>If you just need to get photos and files from one phone to the other, CrossSend keeps everything on your local network: no mobile data, no cloud upload, and no account.</p>
+
+<h2>Android to iPhone, step by step</h2>
+<ol>
+  <li>Join both phones to the CrossSend session on the computer's Wi-Fi.</li>
+  <li>On the Android phone, tap <strong>Send a file</strong>, then tap the iPhone's name.</li>
+  <li>Pick the photos or files in Chrome, then tap <strong>Accept</strong> on the iPhone.</li>
+  <li>Tap <strong>Save</strong> on the iPhone for each file that arrives.</li>
+</ol>
+
+<h2>iPhone to Android, step by step</h2>
+<ol>
+  <li>On the iPhone, tap <strong>Send a file</strong> and tap the Android phone's name.</li>
+  <li>Pick items from <strong>Photos</strong> or <strong>Files</strong> in Safari.</li>
+  <li>On Android, tap <strong>Accept</strong>, then <strong>Save</strong> when the file arrives.</li>
+</ol>
+<p>Phone-to-phone transfers are relayed through the computer to the other phone and are not kept by CrossSend.</p>
+
+<h2>Why use a computer as the bridge?</h2>
+<p>AirDrop is Apple-only, and Bluetooth file transfer is not a practical way to move photos between iOS and Android. Google's <a href="https://www.android.com/quick-share/with-iphone/" rel="noopener">Quick Share</a> has a page for sharing with iPhone, but whether it works for you depends on your devices, region, and OS version. A browser session on your own Wi-Fi works with the phones you already have.</p>
+
+<h2>How it works and what it does not do</h2>
+
+<p>CrossSend is deliberately simple, so a few limits are worth knowing before you start:</p>
+<ul>
+  <li><strong>The computer must stay on</strong> with CrossSend open while phones and other devices are connected.</li>
+  <li><strong>Same Wi-Fi only.</strong> CrossSend works on your local network and does not relay files over the internet between different locations.</li>
+  <li><strong>Plain HTTP on the LAN.</strong> Transfers are not end-to-end encrypted, so use a Wi-Fi network you trust and avoid sensitive files on public or shared Wi-Fi.</li>
+  <li><strong>Phones use the browser.</strong> There is no iPhone or Android app to install today; native apps are coming soon.</li>
+</ul>
+<p>Keep both phone screens awake and the join tabs open for large transfers. If a phone cannot connect, check it is on the same Wi-Fi (not a guest network or mobile data) and try the alternate address shown under the QR code on the computer.</p>
+        </div>
+        
+<section class="sources" aria-labelledby="sources-title">
+  <h2 id="sources-title">Sources and further reading</h2>
+  <ul>
+    <li><a href="https://support.apple.com/en-us/118670" rel="noopener">Apple Support — Move from Android to iPhone or iPad</a></li>
+    <li><a href="https://www.android.com/quick-share/with-iphone/" rel="noopener">Android — Share files and photos between Android and iPhone</a></li>
+  </ul>
+</section>
+        
+<section class="guide-faq" id="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">Frequently asked questions</h2>
+  <dl>
+    <div>
+      <dt>Can I transfer files from Android to iPhone without internet?</dt>
+      <dd>Yes. Both phones and the computer need to share a Wi-Fi network, but that network does not need internet access. Nothing is uploaded to the cloud.</dd>
+    </div>
+    <div>
+      <dt>Do I need an app on Android or iPhone?</dt>
+      <dd>No. Both phones join from their browsers. CrossSend only installs on the computer that hosts the session.</dd>
+    </div>
+    <div>
+      <dt>Will CrossSend move everything to my new iPhone?</dt>
+      <dd>No. CrossSend moves files only. For contacts, messages, apps and settings, use Apple's Move to iOS app during iPhone setup instead.</dd>
+    </div>
+    <div>
+      <dt>Is there a file size limit between Android and iPhone?</dt>
+      <dd>CrossSend does not impose a size cap. Practical limits are free space on the receiving phone and how long the Wi-Fi transfer takes. Keep both tabs open for large files.</dd>
+    </div>
+    <div>
+      <dt>Are phone-to-phone files stored on the computer?</dt>
+      <dd>No. Phone-to-phone transfers are relayed through the host computer to the receiving phone and are not kept there.</dd>
+    </div>
+    <div>
+      <dt>Can I send from iPhone to Android too?</dt>
+      <dd>Yes. Either phone can send to the other. The receiving phone taps Accept and then Save for each file.</dd>
+    </div>
+  </dl>
+</section>
+        
+<section class="cta" id="download" aria-labelledby="cta-title">
+  <h2 id="cta-title">Send files on your own Wi-Fi</h2>
+  <p>Free for Mac (Apple silicon) and Windows. Phones and other computers join from the browser — no phone app needed today.</p>
+  <div class="platforms">
+    <a class="btn solid" data-download="mac" data-source="guide" href="https://github.com/rohitmishra98/crosssend/releases/latest/download/CrossSend.dmg" download="CrossSend.dmg">Mac</a>
+    <a class="btn solid" data-download="windows" data-source="guide" href="https://github.com/rohitmishra98/crosssend/releases/latest/download/CrossSend-Windows.zip" download="CrossSend-Windows.zip">Windows</a>
+  </div>
+  <p class="fine">Same Wi-Fi required · No account · No cloud upload · No size cap</p>
+</section>
+        
+<nav class="related" aria-label="Related pages">
+  <h2>Related guides</h2>
+  <ul class="related-links">
+    <li><a href="../../guides/iphone-to-windows/">iPhone to Windows over Wi-Fi</a></li>
+    <li><a href="../../guides/android-to-windows/">Android to Windows over Wi-Fi</a></li>
+    <li><a href="../../guides/mac-to-android/">Mac to Android over Wi-Fi</a></li>
+    <li><a href="../../alternatives/">CrossSend vs AirDrop, LocalSend and Quick Share</a></li>
+  </ul>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer>
+  <nav class="footer-links" aria-label="Guides and site">
+    <a href="../../guides/">Guides</a>
+    <a href="../../guides/iphone-to-windows/">iPhone → Windows</a>
+    <a href="../../guides/mac-to-android/">Mac → Android</a>
+    <a href="../../guides/iphone-and-android/">Android ↔ iPhone</a>
+    <a href="../../guides/airdrop-for-windows/">AirDrop for Windows</a>
+    <a href="../../alternatives/">Compare</a>
+    <a href="../../about/">About</a>
+    <a href="../../privacy/">Privacy</a>
+  </nav>
+  <p class="credit">Made with ❤️🚀 in India</p>
+  <p class="by">A Product by Fynlo Labs - Rohit Mishra</p>
+</footer>
+  <script type="module" src="../../guide.js"></script>
+</body>
+</html>
