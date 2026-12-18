@@ -2,7 +2,50 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://crosssend.netlify.app/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://crosssend.netlify.app/guides/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://crosssend.netlify.app/guides/iphone-to-windows/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://crosssend.netlify.app/guides/mac-to-android/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://crosssend.netlify.app/guides/iphone-and-android/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://crosssend.netlify.app/guides/android-to-windows/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://crosssend.netlify.app/guides/mac-to-windows/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://crosssend.netlify.app/guides/transfer-files-without-internet/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://crosssend.netlify.app/guides/airdrop-for-windows/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://crosssend.netlify.app/alternatives/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://crosssend.netlify.app/about/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://crosssend.netlify.app/privacy/</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
 </urlset>

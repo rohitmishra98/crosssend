@@ -33,6 +33,20 @@ CrossSend is the product name. The repo folder is still `ferry`. Internal protoc
 
 Root `index.html` and root `style.css` (landing only; app UI is `public/style.css`). Keep it short, in the shape of localsend.org: one headline, platform buttons, four one-line features, a compact 4-step “How to use CrossSend” guide, a short FAQ, a collapsed Troubleshooting section, and a small updates email form. Do not add long essays.
 
+Long content lives on separate generated pages (see **SEO / AEO** below), never on the landing page. The landing header/footer link to the guides hub, comparison, about, and privacy pages. The footer credit lines stay verbatim.
+
+## SEO / AEO
+
+- Content source: `scripts/seo-pages.mjs`. Generator: `scripts/build-pages.mjs`. Verifier: `scripts/verify-seo.mjs`. Origin: `site.config.json` (`siteUrl`, currently `https://crosssend.netlify.app`). Run `npm run build:seo`, `npm run verify:seo`, and `npm test`. Never hand-edit generated pages — they are overwritten.
+- Generated/committed output: `guides/` (hub + iPhone→Windows, Mac→Android, Android↔iPhone, Android↔Windows, Mac↔Windows, without internet, AirDrop for Windows), `alternatives/`, `about/`, `privacy/`, plus `sitemap.xml`, `robots.txt`, `llms.txt`, `404.html`. Assets/links inside pages are relative (`{{root}}`) so the GitHub Pages `/crosssend/` fallback works; canonical/OG/JSON-LD URLs are absolute from `SITE`.
+- Every guide: direct **Quick answer** box, 4-step HowTo (matching JSON-LD), honest limits, official source links, FAQ, related links, CTA to the same GitHub Releases downloads. JSON-LD `@graph`: Organization, Person, WebSite, WebPage, BreadcrumbList, Article, HowTo, FAQPage. Landing JSON-LD adds SoftwareApplication and a FAQPage that mirrors the visible FAQ exactly. Update visible copy and schema together; the verifier compares them.
+- Product facts in copy: same Wi-Fi mandatory; computer hosts; phones/other computers join from browser (no phone apps yet — “soon”); receiver taps **Accept**; files accepted by host go to `Downloads/CrossSend` (~/Downloads/CrossSend on Mac); phone-to-phone files relayed through host and not kept; no account/cloud upload; no size cap from CrossSend; plain HTTP on LAN — **never** claim end-to-end encryption; Mac build Apple silicon only, ad-hoc signed/not notarized (Open Anyway steps); Windows zip keeps `public` next to `CrossSend.exe` and firewall **Yes** prompt. Cite official sources (Apple Support, LocalSend, PairDrop, Snapdrop, OpenMTP, MacDroid, android.com).
+- AEO: `robots.txt` allows general + AI crawlers (GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot, Google-Extended, Applebot-Extended) and points at the sitemap; `llms.txt` summarises product, facts, limits, page links, and downloads.
+- `og.png` (1200×630) is rendered from `scripts/og-card.html` with headless Chrome (command in the HTML comment); landing and guide pages reference `${SITE}/og.png` with width/height/alt. Regenerate only when the headline/brand changes.
+- Analytics: pages load `guide.js` → `initAnalytics({ source: 'guide' })`, `bindDownloadLinks()`, theme toggle writes `crosssend-theme` and tracks `theme_change` source `guide`; CTA buttons carry `data-source="guide"` so `download_click` reports source `guide`. No manual `page_view` (GA4 sends it).
+- Publishing guardrails: verifier resolves every local link/anchor against the published file allowlist (so links to repo-only files like `docs/` fail), checks unique titles/descriptions, canonical/OG, sitemap/robots/llms, and PNG dimensions. Never put internal notes or links to private docs in this repo.
+- Custom domain: buy/configure DNS in Netlify, set `siteUrl` in `site.config.json`, replace `https://crosssend.netlify.app` in `index.html` (canonical, OG/Twitter, JSON-LD), then `npm run build:seo && npm run verify:seo`, commit, redeploy. The verifier fails if landing origin and `site.config.json` disagree. After launch: Google Search Console + Bing Webmaster verification, submit sitemap, earn off-site links (Product Hunt, AlternativeTo, relevant communities — needs user accounts). No ranking guarantees.
+
 Guide requirements: step 1 must name both Mac (drag to Applications; first-launch block goes to `#troubleshooting`) and Windows (unzip, keep `public` beside `CrossSend.exe`, click Yes on firewall prompt); step 2 start session/QR; step 3 scan with iPhone Camera / Android Chrome or type the LAN link; step 4 enter name, Send a file / Receive a file, tap device, Accept, Save on iPhone. The “Mac won't open it?” instructions are **not** a FAQ card — they live as numbered steps in the collapsed `#troubleshooting` cards (with phone-can't-connect) and in full in `docs/troubleshooting.md`; keep landing, DMG Read Me, and README in sync with that doc. On the phone join screen (`public/app.js`), use one clear join screen with the 4-step “How to connect” guide, name field, and Send/Receive buttons; never bring back the redundant “Code scanned” step. Host code panel has the matching “Join from your phone” 4-step guide.
 
 Footer, verbatim:
@@ -47,7 +61,7 @@ Download links: GitHub Releases on the public `rohitmishra98/crosssend` repo (`r
 ### Analytics, funnel, email list
 
 - GA4 is the free analytics backend (no extra vendor needed). Load gtag directly from `measurementId`; GA4 auto-sends the one `page_view`. Never also log a manual `page_view` — it double-counts.
-- Landing events: `landing_ready`, `guide_view` (IntersectionObserver on `#guide`), `troubleshooting_view` (on `#troubleshooting`), `theme_change` (`theme`), `download_click` (`platform`, `source` hero/nav, `file_name`, `link_url`, `transport_type: 'beacon'`), `newsletter_signup`. App events: `app_open` (`role`), `guest_scan`, `guest_join` (`intent`, `platform`), `guest_leave`, `sharing_stopped`, `theme_change`, `newsletter_signup`, `feedback_submit`.
+- Landing events: `landing_ready`, `guide_view` (IntersectionObserver on `#guide`), `troubleshooting_view` (on `#troubleshooting`), `theme_change` (`theme`), `download_click` (`platform`, `source` hero/nav, `file_name`, `link_url`, `transport_type: 'beacon'`), `newsletter_signup`. Guide pages (`guide.js`): `initAnalytics` source `guide`, `download_click` source `guide` from CTA buttons, `theme_change` source `guide`; no manual `page_view`. App events: `app_open` (`role`), `guest_scan`, `guest_join` (`intent`, `platform`), `guest_leave`, `sharing_stopped`, `theme_change`, `newsletter_signup`, `feedback_submit`.
 - Actual downloads: GitHub Release asset `download_count` (via API/`npm run analytics`), not GA4. GitHub counts file downloads including self/tests.
 - Emails go to Firestore project `crosssend-x`, collection `newsletter_subscribers` (landing form and in-app Updates). Feedback goes to `feedback`. Rules (`firestore.rules.example`) are create-only; view at https://console.firebase.google.com/project/crosssend-x/firestore/data or via `npm run analytics` with a service account. Never make these collections public-readable.
 - `scripts/analytics-report.mjs` (`npm run analytics`, optional `--days=28`): prints GitHub downloads with no credentials; with `GOOGLE_APPLICATION_CREDENTIALS` pointing to a Firebase service-account JSON (outside repo) it also prints GA4 unique visitors/event counts and Firestore subscribers count/list; add the service account as GA4 Viewer and set `GA4_PROPERTY_ID` if auto-discovery finds none. Keep service-account JSON out of git.
@@ -60,13 +74,16 @@ Personal project. Host **only the marketing site** on Netlify. The LAN transfer 
 
 **Live:** `https://crosssend.netlify.app` — Netlify site slug `crosssend` (team of
 rohitmishra9869@gmail.com). SSL is Netlify-managed; custom domain not configured yet. If a real
-domain is added, update the canonical link in `index.html`, `robots.txt`, and `sitemap.xml`.
+domain is added, follow the custom-domain steps in **SEO / AEO** above (update `site.config.json` and
+`index.html`, rebuild, verify, then configure the domain + HTTPS in Netlify).
 
-Live marketing files: root `index.html`, `style.css`, `landing.js`, `analytics.js`,
-`analytics-config.js`, `robots.txt`, `sitemap.xml`, `favicon.svg`, `favicon.ico`,
-`apple-touch-icon.png`. Installers live in GitHub Releases, not the repo.
+Published marketing files (staged by `scripts/deploy-landing.sh`): root `index.html`, `style.css`,
+`landing.js`, `guide.js`, `analytics.js`, `analytics-config.js`, `robots.txt`, `sitemap.xml`,
+`llms.txt`, `404.html`, `og.png`, `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, and the
+generated `guides/`, `alternatives/`, `about/`, `privacy/` directories. Installers live in GitHub
+Releases, not the repo. `scripts/`, `docs/`, `public/`, and tests are never staged.
 GitHub Pages (`https://rohitmishra98.github.io/crosssend/`, folder `/`) still exists as a fallback;
-Netlify is primary.
+Netlify is primary and canonical tags point there.
 
 ### Deploying
 
@@ -74,9 +91,10 @@ Netlify is primary.
 scripts/deploy-landing.sh          # stages landing files, then netlify deploy --prod
 ```
 
-The script copies only the landing files into `.netlify-stage/` (gitignored) and deploys that
-directory, so `node_modules/`, `dist/`, `downloads/` (installer binaries), and `.cursor/` are never
-uploaded. Do **not** run `netlify deploy --dir=.` from the repo root.
+The script builds and verifies the generated pages, copies only the published files into
+`.netlify-stage/` (gitignored), and deploys that directory, so `node_modules/`, `dist/`, `downloads/`
+(installer binaries), `scripts/`, `docs/`, and `.cursor/` are never uploaded. Do **not** run
+`netlify deploy --dir=.` from the repo root.
 
 `netlify.toml` at the root keeps a Git-connected build static, in case the repo is ever linked in the
 Netlify UI:

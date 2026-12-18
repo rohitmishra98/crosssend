@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Transfer Files Without Internet (Same Wi-Fi, No Cloud)</title>
+  <meta name="description" content="Transfer files between phone and computer without internet or cloud uploads. Use your local Wi-Fi with CrossSend — no account, no size cap, receiver accepts.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="author" content="Rohit Mishra">
+  <meta name="theme-color" content="#084e4a">
+  <link rel="canonical" href="https://crosssend.netlify.app/guides/transfer-files-without-internet/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CrossSend">
+  <meta property="og:title" content="How to Transfer Files Without Internet (Same Wi-Fi, No Cloud)">
+  <meta property="og:description" content="Transfer files between phone and computer without internet or cloud uploads. Use your local Wi-Fi with CrossSend — no account, no size cap, receiver accepts.">
+  <meta property="og:url" content="https://crosssend.netlify.app/guides/transfer-files-without-internet/">
+  <meta property="og:image" content="https://crosssend.netlify.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CrossSend — send files from iPhone to Windows, Android and Mac on the same Wi-Fi">
+  <meta property="og:locale" content="en_IN">
+  <meta property="article:modified_time" content="2026-12-18">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Transfer Files Without Internet (Same Wi-Fi, No Cloud)">
+  <meta name="twitter:description" content="Transfer files between phone and computer without internet or cloud uploads. Use your local Wi-Fi with CrossSend — no account, no size cap, receiver accepts.">
+  <meta name="twitter:image" content="https://crosssend.netlify.app/og.png">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('crosssend-theme');
+      var theme = savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = theme;
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  </script>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://crosssend.netlify.app/#organization",
+      "name": "Fynlo Labs",
+      "url": "https://crosssend.netlify.app/about/",
+      "founder": {
+        "@id": "https://crosssend.netlify.app/#rohit"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://crosssend.netlify.app/#rohit",
+      "name": "Rohit Mishra",
+      "url": "https://github.com/rohitmishra98",
+      "worksFor": {
+        "@id": "https://crosssend.netlify.app/#organization"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://crosssend.netlify.app/#website",
+      "name": "CrossSend",
+      "url": "https://crosssend.netlify.app/",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://crosssend.netlify.app/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://crosssend.netlify.app/guides/transfer-files-without-internet/#webpage",
+      "url": "https://crosssend.netlify.app/guides/transfer-files-without-internet/",
+      "name": "How to transfer files without internet",
+      "description": "Transfer files between phone and computer without internet or cloud uploads. Use your local Wi-Fi with CrossSend — no account, no size cap, receiver accepts.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://crosssend.netlify.app/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://crosssend.netlify.app/guides/transfer-files-without-internet/#breadcrumb"
+      },
+      "dateModified": "2026-12-18",
+      "publisher": {
+        "@id": "https://crosssend.netlify.app/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://crosssend.netlify.app/guides/transfer-files-without-internet/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://crosssend.netlify.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://crosssend.netlify.app/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Transfer without internet",
+          "item": "https://crosssend.netlify.app/guides/transfer-files-without-internet/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://crosssend.netlify.app/guides/transfer-files-without-internet/#article",
+      "headline": "How to transfer files without internet",
+      "description": "Transfer files between phone and computer without internet or cloud uploads. Use your local Wi-Fi with CrossSend — no account, no size cap, receiver accepts.",
+      "image": "https://crosssend.netlify.app/og.png",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "author": {
+        "@id": "https://crosssend.netlify.app/#rohit"
+      },
+      "publisher": {
+        "@id": "https://crosssend.netlify.app/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://crosssend.netlify.app/guides/transfer-files-without-internet/#webpage"
+      },
+      "about": {
+        "@id": "https://crosssend.netlify.app/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://crosssend.netlify.app/guides/transfer-files-without-internet/#howto",
+      "name": "How to transfer files without internet using CrossSend",
+      "description": "If your devices are on the same Wi-Fi network, you can move files between them without an internet connection or cloud upload. CrossSend runs on your computer and phones join from the browser — no account, no size cap, and no files sent to a server.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Put the devices on the same Wi-Fi",
+          "text": "Connect the computer and phone to the same Wi-Fi. A router with no working internet still works, as long as devices can talk to each other (turn off client isolation or avoid guest networks)."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Open CrossSend on the computer",
+          "text": "Install CrossSend on a Mac (Apple silicon) or Windows PC and launch it to start a session."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Join from the other device",
+          "text": "Scan the QR code with the phone, or open the local http://192.168.x.x:47832 link on the other computer."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Send, accept, and save",
+          "text": "Choose Send a file, pick the receiving device, select a file, and tap Accept on the receiver. Files accepted by the host computer go to Downloads/CrossSend; tap Save for each file on the phone."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://crosssend.netlify.app/guides/transfer-files-without-internet/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I transfer files without internet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. If both devices are on the same local Wi-Fi network, CrossSend moves files between them without an internet connection or cloud upload."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do my files get uploaded to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Files travel over your local network and are saved on the receiving device. Nothing is uploaded to CrossSend or a cloud service."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does CrossSend need Wi-Fi, or can it use Bluetooth?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CrossSend needs a Wi-Fi or local area network that both devices share. It does not use Bluetooth or a USB cable."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work on a router with no internet service?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, as long as the router lets devices communicate with each other. Guest networks and networks with client isolation usually block device-to-device traffic."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is CrossSend encrypted?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Transfers use plain HTTP on your local Wi-Fi. Use a trusted network and avoid sensitive files on public or shared Wi-Fi."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a file size limit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CrossSend does not impose a size cap. Free disk space on the receiver and transfer time over Wi-Fi are the practical limits."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="page-body">
+  <header class="nav">
+  <a class="brand" href="../../">CrossSend</a>
+  <div class="nav-links">
+    <a class="nav-guide" href="../../guides/">Guides</a>
+    <a class="nav-guide" href="../../#guide">How to use</a>
+    <button id="theme-toggle" class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">Dark</button>
+    <a id="nav-download" class="nav-download" href="../../#download">Download</a>
+  </div>
+</header>
+  <main class="page">
+    <div class="page-inner">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="../../">Home</a></li>
+    <li><a href="../../guides/">Guides</a></li>
+    <li><span aria-current="page">Transfer without internet</span></li>
+  </ol>
+</nav>
+      <article>
+        <header class="page-header">
+          <h1>How to transfer files without internet</h1>
+          <p class="meta">By <a href="../../about/">Rohit Mishra</a>, Fynlo Labs · Updated <time datetime="2026-12-18">18 December 2026</time> · 4 min read</p>
+        </header>
+        <div class="answer">
+          <p><strong>Quick answer:</strong> If your devices are on the same Wi-Fi network, you can move files between them without an internet connection or cloud upload. CrossSend runs on your computer and phones join from the browser — no account, no size cap, and no files sent to a server.</p>
+        </div>
+        
+<section class="howto" aria-labelledby="howto-title">
+  <h2 id="howto-title">Transfer files over local Wi-Fi in 4 steps</h2>
+  <ol class="steps">
+    <li>
+      <span class="step-num" aria-hidden="true">1</span>
+      <div>
+        <h3>Put the devices on the same Wi-Fi</h3>
+        <p>Connect the computer and phone to the same Wi-Fi. A router with no working internet still works, as long as devices can talk to each other (turn off client isolation or avoid guest networks).</p>
+      </div>
+    </li>
+    <li>
+      <span class="step-num" aria-hidden="true">2</span>
+      <div>
+        <h3>Open CrossSend on the computer</h3>
+        <p>Install CrossSend on a Mac (Apple silicon) or Windows PC and launch it to start a session.</p>
+      </div>
+    </li>
+    <li>
+      <span class="step-num" aria-hidden="true">3</span>
+      <div>
+        <h3>Join from the other device</h3>
+        <p>Scan the QR code with the phone, or open the local http://192.168.x.x:47832 link on the other computer.</p>
+      </div>
+    </li>
+    <li>
+      <span class="step-num" aria-hidden="true">4</span>
+      <div>
+        <h3>Send, accept, and save</h3>
+        <p>Choose Send a file, pick the receiving device, select a file, and tap Accept on the receiver. Files accepted by the host computer go to Downloads/CrossSend; tap Save for each file on the phone.</p>
+      </div>
+    </li>
+  </ol>
+</section>
+        <div class="guide-body">
+
+<h2>What "without internet" means here</h2>
+<p>CrossSend does not use a cloud relay or the internet to move your files. It runs a small local session on your computer, and every other device talks to it over your <strong>local Wi-Fi network</strong>. The Wi-Fi router can be connected to the internet, completely offline, or using a limited mobile hotspot — CrossSend does not need a connection to the outside world.</p>
+<p>What it does need is a local network that lets devices reach each other. It is not a Bluetooth tool and it does not work with a USB cable. If there is no network at all, a cable is the answer.</p>
+
+<h2>Which setups work?</h2>
+<div class="table-wrap"><table>
+  <thead>
+    <tr><th>Setup</th><th>Works with CrossSend?</th><th>What to do</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Phone and computer on the same Wi-Fi, with internet</td><td>Yes</td><td>Join from the phone browser and send.</td></tr>
+    <tr><td>Same Wi-Fi router, no internet service</td><td>Yes</td><td>Everything stays local; internet is not used.</td></tr>
+    <tr><td>Phone on mobile data, computer on Wi-Fi</td><td>No</td><td>Switch the phone to Wi-Fi first.</td></tr>
+    <tr><td>Guest Wi-Fi or hotel Wi-Fi with client isolation</td><td>Usually no</td><td>Use a trusted home network where devices can see each other.</td></tr>
+    <tr><td>Different cities or networks</td><td>No</td><td>Use a cloud or link-sharing service; CrossSend is local only.</td></tr>
+    <tr><td>No Wi-Fi network at all</td><td>No</td><td>Use a USB cable (Apple Devices app for iPhone/Windows, or OpenMTP for Android/Mac).</td></tr>
+  </tbody>
+</table></div>
+
+<h2>How CrossSend moves files</h2>
+<p>The computer hosts a small web page and shows a QR code and link. Phones and other computers open that page in their browser and send files directly over the local network. The receiver accepts each file, and files accepted by the host are saved to <code>Downloads/CrossSend</code>. Phone-to-phone transfers are relayed through the computer and are not kept.</p>
+
+<h2>Is it private? Is it encrypted?</h2>
+<p>Your files are not uploaded to CrossSend or any cloud service, and no account is needed. However, transfers use plain HTTP over your local network — they are not end-to-end encrypted. Use a Wi-Fi network you trust and avoid sending sensitive files on public or shared Wi-Fi. This is the same honest limit noted in every CrossSend guide.</p>
+
+<h2>Other ways to transfer files offline</h2>
+<ul>
+  <li><strong>USB cable:</strong> the most reliable option for very large files or no network at all. For iPhone to Windows, Apple's Apple Devices app uses a cable; for Android to Mac, OpenMTP does the same.</li>
+  <li><strong>LocalSend:</strong> an open-source app you install on each device; it also works offline on the same network.</li>
+  <li><strong>PairDrop or Snapdrop:</strong> browser-based, but both devices need to load the website first, so they normally need internet unless you self-host.</li>
+</ul>
+        </div>
+        
+<section class="sources" aria-labelledby="sources-title">
+  <h2 id="sources-title">Sources and further reading</h2>
+  <ul>
+    <li><a href="https://localsend.org" rel="noopener">LocalSend — open-source local file sharing</a></li>
+    <li><a href="https://pairdrop.net" rel="noopener">PairDrop — browser-based local file sharing</a></li>
+  </ul>
+</section>
+        
+<section class="guide-faq" id="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">Frequently asked questions</h2>
+  <dl>
+    <div>
+      <dt>Can I transfer files without internet?</dt>
+      <dd>Yes. If both devices are on the same local Wi-Fi network, CrossSend moves files between them without an internet connection or cloud upload.</dd>
+    </div>
+    <div>
+      <dt>Do my files get uploaded to a server?</dt>
+      <dd>No. Files travel over your local network and are saved on the receiving device. Nothing is uploaded to CrossSend or a cloud service.</dd>
+    </div>
+    <div>
+      <dt>Does CrossSend need Wi-Fi, or can it use Bluetooth?</dt>
+      <dd>CrossSend needs a Wi-Fi or local area network that both devices share. It does not use Bluetooth or a USB cable.</dd>
+    </div>
+    <div>
+      <dt>Does it work on a router with no internet service?</dt>
+      <dd>Yes, as long as the router lets devices communicate with each other. Guest networks and networks with client isolation usually block device-to-device traffic.</dd>
+    </div>
+    <div>
+      <dt>Is CrossSend encrypted?</dt>
+      <dd>No. Transfers use plain HTTP on your local Wi-Fi. Use a trusted network and avoid sensitive files on public or shared Wi-Fi.</dd>
+    </div>
+    <div>
+      <dt>Is there a file size limit?</dt>
+      <dd>CrossSend does not impose a size cap. Free disk space on the receiver and transfer time over Wi-Fi are the practical limits.</dd>
+    </div>
+  </dl>
+</section>
+        
+<section class="cta" id="download" aria-labelledby="cta-title">
+  <h2 id="cta-title">Send files on your own Wi-Fi</h2>
+  <p>Free for Mac (Apple silicon) and Windows. Phones and other computers join from the browser — no phone app needed today.</p>
+  <div class="platforms">
+    <a class="btn solid" data-download="mac" data-source="guide" href="https://github.com/rohitmishra98/crosssend/releases/latest/download/CrossSend.dmg" download="CrossSend.dmg">Mac</a>
+    <a class="btn solid" data-download="windows" data-source="guide" href="https://github.com/rohitmishra98/crosssend/releases/latest/download/CrossSend-Windows.zip" download="CrossSend-Windows.zip">Windows</a>
+  </div>
+  <p class="fine">Same Wi-Fi required · No account · No cloud upload · No size cap</p>
+</section>
+        
+<nav class="related" aria-label="Related pages">
+  <h2>Related guides</h2>
+  <ul class="related-links">
+    <li><a href="../../guides/iphone-to-windows/">iPhone to Windows over Wi-Fi</a></li>
+    <li><a href="../../guides/mac-to-android/">Mac to Android over Wi-Fi</a></li>
+    <li><a href="../../guides/android-to-windows/">Android to Windows over Wi-Fi</a></li>
+    <li><a href="../../guides/airdrop-for-windows/">AirDrop for Windows: the options</a></li>
+  </ul>
+</nav>
+      </article>
+    </div>
+  </main>
+  <footer>
+  <nav class="footer-links" aria-label="Guides and site">
+    <a href="../../guides/">Guides</a>
+    <a href="../../guides/iphone-to-windows/">iPhone → Windows</a>
+    <a href="../../guides/mac-to-android/">Mac → Android</a>
+    <a href="../../guides/iphone-and-android/">Android ↔ iPhone</a>
+    <a href="../../guides/airdrop-for-windows/">AirDrop for Windows</a>
+    <a href="../../alternatives/">Compare</a>
+    <a href="../../about/">About</a>
+    <a href="../../privacy/">Privacy</a>
+  </nav>
+  <p class="credit">Made with ❤️🚀 in India</p>
+  <p class="by">A Product by Fynlo Labs - Rohit Mishra</p>
+</footer>
+  <script type="module" src="../../guide.js"></script>
+</body>
+</html>

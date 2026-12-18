@@ -3,17 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CrossSend — Send files from iPhone to Windows, Android, and Mac</title>
-  <meta name="description" content="Send files from iPhone to Windows PC, iPhone to Android, Android to iPhone, and Mac on the same Wi-Fi. Free local send with no cloud size cap.">
-  <meta name="keywords" content="iPhone to Windows file transfer, iPhone to Android send files, Android to iPhone transfer, send files same WiFi, CrossSend">
-  <meta name="author" content="Fynlo Labs">
+  <title>CrossSend — Send files from iPhone to Windows, Android &amp; Mac</title>
+  <meta name="description" content="Send files from iPhone to Windows, Mac to Android, or Android to iPhone on your own Wi-Fi. Free, no account, no cloud upload, no size cap.">
+  <meta name="author" content="Rohit Mishra, Fynlo Labs">
+  <meta name="robots" content="index,follow,max-image-preview:large">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="CrossSend — iPhone to Windows file send">
-  <meta property="og:description" content="Send files between iPhone, Windows, Mac, and Android on your Wi-Fi. No account. Receiver accepts.">
+  <meta property="og:site_name" content="CrossSend">
+  <meta property="og:title" content="CrossSend — Send files from iPhone to Windows, Android &amp; Mac">
+  <meta property="og:description" content="Send files from iPhone to Windows, Mac to Android, or Android to iPhone on your own Wi-Fi. Free, no account, no cloud upload, no size cap.">
+  <meta property="og:url" content="https://crosssend.netlify.app/">
+  <meta property="og:image" content="https://crosssend.netlify.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CrossSend — send files from iPhone to Windows, Android and Mac on the same Wi-Fi">
   <meta property="og:locale" content="en_IN">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="CrossSend">
-  <meta name="twitter:description" content="Send files from iPhone to Windows and between phones on the same Wi-Fi.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CrossSend — Send files from iPhone to Windows, Android &amp; Mac">
+  <meta name="twitter:description" content="Send files from iPhone to Windows, Mac to Android, or Android to iPhone on your own Wi-Fi. Free, no account, no cloud upload, no size cap.">
+  <meta name="twitter:image" content="https://crosssend.netlify.app/og.png">
   <link rel="canonical" href="https://crosssend.netlify.app/">
   <meta name="theme-color" content="#084e4a">
   <script>
@@ -30,12 +37,109 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "CrossSend",
-    "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Windows, macOS",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "description": "Send files from iPhone to Windows and between iPhone, Android, and Mac on the same Wi-Fi network."
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://crosssend.netlify.app/#organization",
+        "name": "Fynlo Labs",
+        "url": "https://crosssend.netlify.app/about/",
+        "founder": { "@id": "https://crosssend.netlify.app/#rohit" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://crosssend.netlify.app/#rohit",
+        "name": "Rohit Mishra",
+        "url": "https://github.com/rohitmishra98",
+        "sameAs": ["https://github.com/rohitmishra98"],
+        "worksFor": { "@id": "https://crosssend.netlify.app/#organization" }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://crosssend.netlify.app/#website",
+        "name": "CrossSend",
+        "url": "https://crosssend.netlify.app/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://crosssend.netlify.app/#organization" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://crosssend.netlify.app/#webpage",
+        "url": "https://crosssend.netlify.app/",
+        "name": "CrossSend — Send files from iPhone to Windows, Android & Mac",
+        "description": "Send files from iPhone to Windows, Mac to Android, or Android to iPhone on your own Wi-Fi. Free, no account, no cloud upload, no size cap.",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://crosssend.netlify.app/#website" },
+        "about": { "@id": "https://crosssend.netlify.app/#app" },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://crosssend.netlify.app/og.png",
+          "width": 1200,
+          "height": 630
+        },
+        "dateModified": "2026-12-18",
+        "mainEntity": { "@id": "https://crosssend.netlify.app/#faq" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://crosssend.netlify.app/#app",
+        "name": "CrossSend",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Windows, macOS (Apple silicon)",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Send files from iPhone to Windows and between iPhone, Android, Windows and Mac on the same Wi-Fi — no account, no cloud upload, no size cap.",
+        "url": "https://crosssend.netlify.app/",
+        "downloadUrl": "https://github.com/rohitmishra98/crosssend/releases/latest",
+        "sameAs": "https://github.com/rohitmishra98/crosssend",
+        "featureList": [
+          "iPhone to Windows file transfer",
+          "Mac to Android file transfer",
+          "iPhone and Android file transfer",
+          "Same Wi-Fi only",
+          "No account",
+          "No cloud upload",
+          "No size cap"
+        ],
+        "author": { "@id": "https://crosssend.netlify.app/#rohit" },
+        "publisher": { "@id": "https://crosssend.netlify.app/#organization" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://crosssend.netlify.app/#faq",
+        "isPartOf": { "@id": "https://crosssend.netlify.app/#webpage" },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Same Wi-Fi?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. That is required." }
+          },
+          {
+            "@type": "Question",
+            "name": "Where do files go?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Downloads/CrossSend on the computer. Tap Save on iPhone and Android." }
+          },
+          {
+            "@type": "Question",
+            "name": "An account?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Pick a name and send." }
+          },
+          {
+            "@type": "Question",
+            "name": "A size limit?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No cloud cap. Free disk space and Wi-Fi speed are the limit." }
+          },
+          {
+            "@type": "Question",
+            "name": "Internet required?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Only Wi-Fi between your devices. It works without internet and never uploads to the cloud." }
+          },
+          {
+            "@type": "Question",
+            "name": "App on my phone?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Phones join from the browser. Native iPhone and Android apps are coming soon." }
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -43,6 +147,7 @@
   <header class="nav">
     <a class="brand" href="#top">CrossSend</a>
     <div class="nav-links">
+      <a class="nav-guide" href="guides/">Guides</a>
       <a class="nav-guide" href="#guide">How to use</a>
       <button id="theme-toggle" class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">Dark</button>
       <a id="nav-download" href="#download">Download</a>
@@ -64,6 +169,7 @@
     </section>
 
     <p class="intro">CrossSend is built for iPhone to Windows data transfer, iPhone to Android, Android to iPhone, and send between Mac and PC on the same Wi-Fi — without uploading to the cloud.</p>
+    <p class="intro-links"><a href="guides/">All guides</a> · <a href="guides/mac-to-android/">Mac to Android</a> · <a href="guides/iphone-and-android/">Android to iPhone</a> · <a href="alternatives/">Compare tools</a></p>
 
     <section class="features">
       <h2>Features</h2>
@@ -132,7 +238,7 @@
         </div>
         <div>
           <dt>Where do files go?</dt>
-          <dd>Downloads/CrossSend on the computer. Tap Save on iPhone.</dd>
+          <dd>Downloads/CrossSend on the computer. Tap Save on iPhone and Android.</dd>
         </div>
         <div>
           <dt>An account?</dt>
@@ -140,7 +246,15 @@
         </div>
         <div>
           <dt>A size limit?</dt>
-          <dd>No cloud cap. Disk space is the limit.</dd>
+          <dd>No cloud cap. Free disk space and Wi-Fi speed are the limit.</dd>
+        </div>
+        <div>
+          <dt>Internet required?</dt>
+          <dd>Only Wi-Fi between your devices. It works without internet and never uploads to the cloud.</dd>
+        </div>
+        <div>
+          <dt>App on my phone?</dt>
+          <dd>No. Phones join from the browser. Native iPhone and Android apps are coming soon.</dd>
         </div>
       </dl>
     </section>
@@ -184,6 +298,16 @@
   </main>
 
   <footer>
+    <nav class="footer-links" aria-label="Guides and site">
+      <a href="guides/">Guides</a>
+      <a href="guides/iphone-to-windows/">iPhone → Windows</a>
+      <a href="guides/mac-to-android/">Mac → Android</a>
+      <a href="guides/iphone-and-android/">Android ↔ iPhone</a>
+      <a href="guides/airdrop-for-windows/">AirDrop for Windows</a>
+      <a href="alternatives/">Compare</a>
+      <a href="about/">About</a>
+      <a href="privacy/">Privacy</a>
+    </nav>
     <p class="credit">Made with ❤️🚀 in India</p>
     <p class="by">A Product by Fynlo Labs - Rohit Mishra</p>
   </footer>

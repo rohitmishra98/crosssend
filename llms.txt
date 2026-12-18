@@ -1,0 +1,32 @@
+# CrossSend
+
+> CrossSend is a free app for sending files between iPhone, Android, Windows, and Mac on the same Wi-Fi — without an account, cloud upload, or size cap. The computer hosts a local session; other devices join from their browser.
+
+## Key pages
+- [Home](https://crosssend.netlify.app/): Free local Wi-Fi file transfer between iPhone, Android, Windows, and Mac. No account, no cloud upload.
+- [iPhone to Windows file transfer](https://crosssend.netlify.app/guides/iphone-to-windows/): Install CrossSend on the Windows PC, start a session, and scan the QR code with the iPhone on the same Wi-Fi. Tap Send a file, choose the PC, and tap Accept on the computer. Files land in Downloads\CrossSend — no internet, iTunes, or account needed.
+- [Mac to Android file transfer](https://crosssend.netlify.app/guides/mac-to-android/): Install CrossSend on your Mac (Apple silicon), start a session, and scan the QR code with your Android camera or open the link in Chrome. Enter a name, tap Send a file or Receive a file, pick the other device, and tap Accept. No Android app, cable, or internet connection is needed.
+- [Android to iPhone file transfer (both ways)](https://crosssend.netlify.app/guides/iphone-and-android/): Run CrossSend on a Mac or Windows computer that is on the same Wi-Fi as both phones. Join the session from both phones in their browsers, then send from Android to iPhone — or iPhone to Android — with no app on either phone and no cloud upload.
+- [Android to Windows file transfer](https://crosssend.netlify.app/guides/android-to-windows/): Run CrossSend on the Windows PC, start a session, and open the QR link in Chrome on the Android phone over the same Wi-Fi. Enter a name, tap Send a file or Receive a file, pick the other device, and tap Accept. No USB cable, Android app, or internet connection is needed.
+- [Mac to Windows file transfer](https://crosssend.netlify.app/guides/mac-to-windows/): Install CrossSend on one computer — Mac or Windows — and start a session. On the other computer, open the QR link in its browser on the same Wi-Fi, pick Send a file, choose the other computer, and tap Accept. No USB drive, cloud storage, or account is needed.
+- [Transfer files without internet](https://crosssend.netlify.app/guides/transfer-files-without-internet/): If your devices are on the same Wi-Fi network, you can move files between them without an internet connection or cloud upload. CrossSend runs on your computer and phones join from the browser — no account, no size cap, and no files sent to a server.
+- [AirDrop for Windows](https://crosssend.netlify.app/guides/airdrop-for-windows/): There is no official AirDrop app for Windows, because AirDrop only works between Apple devices. To move files between an iPhone and a Windows PC, use the Apple Devices app over USB, iCloud on the web, or a local Wi-Fi tool such as CrossSend — which lets an iPhone join from Safari on the same Wi-Fi with no account or size cap.
+- [Compare local file transfer tools](https://crosssend.netlify.app/alternatives/): AirDrop is Apple-only. LocalSend needs an app on every device. PairDrop and Snapdrop run in two browsers. USB tools such as OpenMTP are cable-bound. CrossSend sits in between: one app on a Mac or Windows computer, and every other device joins from its browser on the same Wi-Fi.
+- [All guides](https://crosssend.netlify.app/guides/): Choose the devices you want to connect. Every guide uses CrossSend on a Mac or Windows computer and a browser on the other devices, on the same Wi-Fi — no account, no cloud upload, and no size cap.
+- [About CrossSend](https://crosssend.netlify.app/about/): CrossSend is a free app for sending files between an iPhone, Android phone, Mac, and Windows PC on the same Wi-Fi — without an account, cloud upload, or size cap.
+- [Privacy policy](https://crosssend.netlify.app/privacy/): Short version: CrossSend does not upload your files anywhere and has no accounts. The website and optional forms use Google Analytics 4 and Firebase Firestore. This page explains exactly what is collected.
+
+## Key facts
+- Host: CrossSend desktop app on macOS (Apple silicon) or Windows.
+- Guests: iPhone, Android, Mac, and Windows join from a browser on the same Wi-Fi; no phone app is needed (native iPhone and Android apps are coming soon).
+- Requirements: same Wi-Fi/LAN; the host computer stays on; the receiver taps Accept for each file.
+- Limits: no size cap from CrossSend; no internet relay between different networks; transfers use plain HTTP on the local network (not end-to-end encrypted).
+- Files accepted by the host computer are saved to Downloads/CrossSend. Phone-to-phone files are relayed through the host and are not kept.
+- No account and no cloud upload. A local transfer history (about 40 entries) stays in the browser.
+- Built by Rohit Mishra at Fynlo Labs in India.
+
+## Download
+- Mac (Apple silicon): https://github.com/rohitmishra98/crosssend/releases/latest/download/CrossSend.dmg
+- Windows: https://github.com/rohitmishra98/crosssend/releases/latest/download/CrossSend-Windows.zip
+- GitHub repository: https://github.com/rohitmishra98/crosssend
+- Privacy policy: https://crosssend.netlify.app/privacy/

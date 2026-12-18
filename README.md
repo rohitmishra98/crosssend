@@ -6,8 +6,8 @@ Send a file from an iPhone to a Windows PC on the same Wi-Fi. A Mac, a second iP
 
 The marketing site is at the **repo root** (`index.html`). It is live on Netlify at
 **https://crosssend.netlify.app/** (`netlify.toml` publishes the root as static files; no Node build).
-Deploy with `scripts/deploy-landing.sh`, which stages only the landing files so `node_modules/`,
-`dist/`, and `downloads/` are never uploaded.
+Deploy with `scripts/deploy-landing.sh`, which builds + verifies the generated guide pages and
+stages only the published files so `node_modules/`, `dist/`, `downloads/`, and scripts are never uploaded.
 
 Installers are **GitHub Releases** on the public `rohitmishra98/crosssend` repo. After
 `scripts/make-installers.sh`, upload `dist/CrossSend.dmg` and `dist/CrossSend-Windows.zip` to a new
@@ -74,9 +74,39 @@ as a Viewer on the GA4 property, and set `GA4_PROPERTY_ID` if auto-discovery fin
 `https://console.firebase.google.com/project/crosssend-x/firestore/data`. Keep service-account JSON
 outside the repo.
 
-## SEO
+## SEO and AEO
 
-The landing page includes title, description, Open Graph, JSON-LD, `robots.txt`, and `sitemap.xml`. Ranking still depends on links and content; the intro line mentions iPhone↔Windows/Android search phrases without stuffing keywords.
+Search/AEO pages are generated from `scripts/seo-pages.mjs` and committed under `guides/` (hub +
+7 guides: iPhone to Windows, Mac to Android, Android ↔ iPhone, Android to Windows, Mac to Windows,
+transfer without internet, AirDrop for Windows), `alternatives/`, `about/`, and `privacy/`.
+`scripts/build-pages.mjs` also writes `sitemap.xml`, `robots.txt` (allows search + AI crawlers),
+`llms.txt`, and `404.html`, using the origin in `site.config.json` (currently
+`https://crosssend.netlify.app`) for canonical/OG URLs. Assets stay relative so the GitHub Pages
+fallback keeps working.
+
+```sh
+npm run build:seo    # regenerate pages after editing scripts/seo-pages.mjs or site.config.json
+npm run verify:seo   # canonical/OG, JSON-LD graphs, FAQ schema mirror, internal links/anchors,
+                     # sitemap, robots, llms.txt, og.png (1200x630), published-file guardrails
+npm test
+```
+
+Each guide page has a direct Quick answer, a 4-step HowTo, comparison tables, an FAQ, honest
+limits (same Wi-Fi, plain HTTP on the LAN, computer hosts, no phone apps yet), official source
+links, and download CTAs. JSON-LD covers Organization, Person, WebSite, WebPage, BreadcrumbList,
+Article, HowTo, and FAQPage. The landing page adds SoftwareApplication, OG/Twitter
+`summary_large_image`, and a 6-question FAQPage that mirrors the visible FAQ. Guide pages use
+`guide.js` (`initAnalytics({ source: 'guide' })`, download CTAs report source `guide`, theme toggle).
+
+`og.png` is rendered from `scripts/og-card.html` with headless Chrome (command in the HTML
+comment). Never hand-edit generated pages. `scripts/deploy-landing.sh` runs build + verify before
+staging only the published files (root assets + `guides/`, `alternatives/`, `about/`, `privacy/`).
+
+**Adding a custom domain:** register it, set `siteUrl` in `site.config.json`, replace
+`https://crosssend.netlify.app` in `index.html` (canonical, OG/Twitter, JSON-LD URLs), run
+`npm run build:seo && npm run verify:seo`, add the domain + HTTPS in Netlify, redeploy, then submit
+`sitemap.xml` in Google Search Console and Bing Webmaster Tools. Ranking also depends on backlinks
+and time; the pages are the technical/content foundation, not a guaranteed #1.
 
 ## Run from source
 

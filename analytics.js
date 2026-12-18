@@ -162,7 +162,7 @@ export function bindDownloadLinks(root = document) {
       link.href = urls.windows;
       link.setAttribute('download', urls.windowsFileName);
     }
-    const source = link.closest('.platforms') ? 'hero' : 'inline';
+    const source = link.dataset.source || (link.closest('.platforms') ? 'hero' : 'inline');
     link.addEventListener('click', () => trackDownload(kind, source, link.href));
   });
   const nav = root.querySelector('#nav-download');
